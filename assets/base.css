@@ -604,6 +604,13 @@ select {
   margin-bottom: 0.25rem;
 }
 
+/* A short technical line under the title — a spec, an author, a format. Sits
+   between title and price, quieter than both. */
+.card__spec {
+  color: rgb(var(--color-text) / 0.7);
+  margin-top: 0.15rem;
+}
+
 .card__swatches {
   display: flex;
   gap: 0.35rem;
@@ -652,13 +659,23 @@ select {
 
 .rating__stars {
   --percent: 0%;
+  /* Defaults to the text colour so a theme that never sets --color-star renders
+     exactly as before; a store where ratings carry weight can set it to gold. */
+  --color-star: var(--color-text);
   display: inline-block;
   font-size: 0.9rem;
   letter-spacing: 0.1em;
-  background: linear-gradient(90deg, rgb(var(--color-text)) var(--percent), rgb(var(--color-text) / 0.25) var(--percent));
+  background: linear-gradient(90deg, rgb(var(--color-star)) var(--percent), rgb(var(--color-text) / 0.25) var(--percent));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+}
+
+/* rating.liquid emits this alongside the stars and nothing styled it, so a
+   review count rendered at full body size next to 0.9rem stars. */
+.rating__count {
+  color: rgb(var(--color-text) / 0.6);
+  font-size: var(--text-xs);
 }
 
 /* Header ----------------------------------------------------------------- */
@@ -1367,6 +1384,22 @@ body:has(dialog.modal[open]) { overflow: hidden; }
 /* Text sits over photography, so guarantee legibility whatever the image. */
 .banner__content:not(.banner__content--boxed) {
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+/* Headings normally take --color-heading, which is picked to sit on the scheme's
+   own background. Over a photograph that colour has no guaranteed contrast — a
+   dark heading on a dark hero is unreadable — so inside an unboxed banner the
+   heading follows the banner's text colour instead. Boxed banners keep the
+   scheme colours, because there they do sit on the scheme's background. */
+.banner__content:not(.banner__content--boxed) :is(h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4) {
+  color: inherit;
+}
+
+/* An outline button is only its border and label, so it disappears over a photo
+   for the same reason. Solid buttons are fine — they bring a background. */
+.banner__content:not(.banner__content--boxed) .button--outline {
+  color: rgb(var(--color-banner-text, 255 255 255));
+  border-color: rgb(var(--color-banner-text, 255 255 255));
 }
 
 .banner__content--start { margin-inline: 0 auto; }
