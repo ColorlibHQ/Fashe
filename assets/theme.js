@@ -461,10 +461,18 @@ class ProductGallery extends HTMLElement {
       { root: this.scroller, threshold: 0.6 }
     );
     Array.from(this.scroller.children).forEach((slide) => this.observer.observe(slide));
+
+    // A strip that scrolls has to be reachable with the keyboard; the desktop grid must not be a tab stop.
+    this.resizer = new ResizeObserver(() => {
+      if (this.scroller.scrollWidth > this.scroller.clientWidth + 1) this.scroller.tabIndex = 0;
+      else this.scroller.removeAttribute('tabindex');
+    });
+    this.resizer.observe(this.scroller);
   }
 
   disconnectedCallback() {
     this.observer?.disconnect();
+    this.resizer?.disconnect();
   }
 
   show(mediaId) {
