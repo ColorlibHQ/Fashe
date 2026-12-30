@@ -30,23 +30,49 @@
   </div>
 {%- else -%}
   {%- liquid
-    # Quick add works from the card when at most one option needs choosing.
+    # Quick add works from the card when one option is left to choose: the size, for example.
+    # A product with colours and sizes offers the sizes of the colour in its photo.
     assign choices = 0
     assign choice_index = 0
+    assign swatch_index = -1
     for option in product.options_with_values
       if option.values.size > 1
-        assign choices = choices | plus: 1
-        assign choice_index = forloop.index0
+        if swatch_index == -1 and option.values.first.swatch
+          assign swatch_index = forloop.index0
+        else
+          assign choices = choices | plus: 1
+          assign choice_index = forloop.index0
+        endif
       endif
     endfor
     assign quick_add = 'none'
+    assign card_color = ''
     if settings.card_quick_add and product.available
       assign quick_add = 'link'
       if product.gift_card? == false and product.requires_selling_plan == false
         if product.variants.size == 1
           assign quick_add = 'direct'
-        elsif choices == 1 and product.variants.size <= 12
+        elsif swatch_index == -1 and choices == 1 and product.variants.size <= 12
           assign quick_add = 'choices'
+        elsif swatch_index > -1 and choices == 0 and product.variants.size <= 12
+          assign quick_add = 'choices'
+          assign choice_index = swatch_index
+        elsif swatch_index > -1 and choices == 1
+          assign shown_variant = product.featured_image.variants.first | default: product.variants.first
+          assign card_color = shown_variant.options[swatch_index]
+          assign shown = 0
+          assign in_stock = 0
+          for variant in product.variants
+            if variant.options[swatch_index] == card_color
+              assign shown = shown | plus: 1
+              if variant.available
+                assign in_stock = in_stock | plus: 1
+              endif
+            endif
+          endfor
+          if in_stock > 0 and shown <= 12
+            assign quick_add = 'choices'
+          endif
         endif
       endif
     endif
@@ -120,12 +146,13 @@
               </button>
               <div class="quick-add__choices">
                 {%- for variant in product.variants -%}
+                  {%- if card_color != '' and variant.options[swatch_index] != card_color -%}{%- continue -%}{%- endif -%}
                   {%- assign choice = variant.options[choice_index] -%}
                   <button
                     type="submit"
                     name="id"
                     value="{{ variant.id }}"
-                    aria-label="{{ 'products.product.quick_add_variant' | t: title: product.title, variant: choice | escape }}"
+                    aria-label="{{ 'products.product.quick_add_variant' | t: title: product.title, variant: variant.title | escape }}"
                     {% unless variant.available %}disabled{% endunless %}
                   >
                     {{- choice | escape -}}

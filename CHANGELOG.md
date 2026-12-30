@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.1 — 2026-12-30
+
+### Changed
+- Quick add on product cards now works for products with colours and sizes. The card offers the
+  sizes of the colour in its photo. Before, these products opened the product page instead.
+
 ## 2.2.0 — 2026-12-30
 
 ### Added

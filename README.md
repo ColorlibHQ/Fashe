@@ -66,7 +66,8 @@ Photos in the demo and screenshots come from [Unsplash](https://unsplash.com/) a
   Shopify's free Search & Discovery app.
 - **Product pages built from blocks** — title, price, variant picker, size guide, quantity,
   buy buttons, stock status, description and collapsible rows, each movable in the editor.
-- **Quick add with sizes** — pick a size on the product card and it goes to the cart drawer.
+- **Quick add with sizes** — pick a size on the product card and it goes to the cart drawer. If the product has
+  colours, the card offers the sizes of the colour in its photo.
 - **Gift cards** — recipient, message and delivery date, with a QR code on the card itself.
 - **Local pickup and Shop Pay Installments**, shown when your store has them switched on.
 - **Predictive search** — products, collections, articles and pages as you type.
@@ -182,7 +183,8 @@ Skip link, visible focus rings, labelled form inputs, `aria-current` navigation,
 Add 2.2 as a new theme next to the one your store uses now. Set your logo, menus, colours and
 content in the editor, check it in the preview, then publish it.
 
-**From 2.1:** the layouts are the same. 2.2 adds the parallax switch and one accessibility fix.
+**From 2.1:** the layouts are the same. 2.2 adds the parallax switch, sizes on the cards of
+products with colours, and one accessibility fix.
 
 **From 2.0:** the layouts are new, and the old login, register and order pages are gone because
 Shopify has deprecated them. Customers sign in through Shopify's own customer accounts instead.
