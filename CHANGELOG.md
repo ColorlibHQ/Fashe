@@ -13,7 +13,7 @@
   settings.
 - Asking for more than is in stock failed silently in the cart. It now shows Shopify's
   message and restores the real quantity.
-- After one filter was used on a collection or search page, sorting and further filters did
+- After one filter was used on a collection page, sorting and further filters did
   nothing, and the tags for removing a filter did not appear.
 - The search button sat outside its field on the search page.
 - The password page showed the full store header, menu and cart.
