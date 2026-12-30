@@ -58,6 +58,8 @@ Photos in the demo and screenshots come from [Unsplash](https://unsplash.com/) a
 
 - **A homepage built around photos** — full-screen slideshow with a see-through header,
   edge-to-edge product grid, a large category index and full-width stories.
+- **Parallax without a script** — a switch in the slideshow, the hero and image with text makes
+  the photo move slower than the page. It stays still for visitors who prefer less motion.
 - **Three complete styles** — Fashe (white and vermilion), Fashe Soft (lilac, rounded) and
   Fashe Night (near-black and lime). Each has four colour schemes you can apply per section.
 - **Filterable catalogue** — category, colour, price and size, with sorting, through
@@ -74,11 +76,11 @@ Photos in the demo and screenshots come from [Unsplash](https://unsplash.com/) a
 
 ## What it is, technically
 
-Fashe 2.1 is a **theme-blocks theme** — the newest Shopify theme architecture, the same
+Fashe 2.2 is a **theme-blocks theme** — the newest Shopify theme architecture, the same
 generation as Shopify's Horizon themes. Merchants can add, remove, reorder and nest blocks
 inside sections directly in the theme editor, including on the product page.
 
-| | Fashe 1.x (2018) | Fashe 2.1 |
+| | Fashe 1.x (2018) | Fashe 2.2 |
 |---|---|---|
 | `shopify theme check` | 48 errors, 21 warnings | **0** |
 | Architecture | Vintage (pre Online Store 2.0) | Theme blocks + JSON templates + section groups |
@@ -94,7 +96,7 @@ inside sections directly in the theme editor, including on the product page.
 | External CDNs | 4 (bootstrapcdn, jsdelivr, cdnjs ×2) | none |
 | Currency switching | Hard-coded currency list | Shopify Markets |
 | Filtering | none | Search & Discovery filters |
-| Translatable editor labels | partial | all 509 |
+| Translatable editor labels | partial | all 515 |
 | `{% include %}` (deprecated) | 148 uses | 0 — `{% render %}` throughout |
 | Cart | Page reload | Ajax cart drawer via the Section Rendering API |
 | Colour schemes | 14 individual colour settings | 4 editable colour schemes, per section |
@@ -177,8 +179,10 @@ Skip link, visible focus rings, labelled form inputs, `aria-current` navigation,
 
 ## Upgrading
 
-Add 2.1 as a new theme next to the one your store uses now. Set your logo, menus, colours and
+Add 2.2 as a new theme next to the one your store uses now. Set your logo, menus, colours and
 content in the editor, check it in the preview, then publish it.
+
+**From 2.1:** the layouts are the same. 2.2 adds the parallax switch and one accessibility fix.
 
 **From 2.0:** the layouts are new, and the old login, register and order pages are gone because
 Shopify has deprecated them. Customers sign in through Shopify's own customer accounts instead.
@@ -189,7 +193,7 @@ structures, which is why every template can now be edited instead of only the ho
 The v1 issue backlog was reviewed and closed against this rewrite in September 2026: the
 cart, the colour settings, the Instagram feed, the currency converter and the deprecated
 `{% include %}` calls that those reports were about no longer exist. If you hit any of it
-on 2.1, please open a new issue.
+on 2.2, please open a new issue.
 
 ## Known gaps
 
