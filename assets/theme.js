@@ -614,12 +614,13 @@ customElements.define('address-form', AddressForm);
 
 /* Facets ---------------------------------------------------------------- */
 
-const facetForm = document.getElementById('FacetFiltersForm');
-if (facetForm) {
+// Listen on the wrapper: every update replaces the form inside it.
+const facetsWrapper = document.getElementById('FacetsWrapper');
+if (facetsWrapper) {
   let facetController = null;
 
   const applyFacets = async () => {
-    const params = new URLSearchParams(new FormData(facetForm));
+    const params = new URLSearchParams(new FormData(document.getElementById('FacetFiltersForm')));
     // Drop empty values so the URL stays readable.
     Array.from(params.entries()).forEach(([key, value]) => {
       if (value === '') params.delete(key);
@@ -640,15 +641,15 @@ if (facetForm) {
       if (newGrid && grid) grid.innerHTML = newGrid.innerHTML;
 
       const newFacets = doc.getElementById('FacetsWrapper');
-      const facets = document.getElementById('FacetsWrapper');
-      if (newFacets && facets) {
-        const openSummaries = Array.from(facets.querySelectorAll('details[open]')).map((d) =>
-          d.querySelector('.facets__summary')?.textContent.trim()
-        );
-        facets.innerHTML = newFacets.innerHTML;
-        facets.querySelectorAll('details').forEach((d) => {
-          if (openSummaries.includes(d.querySelector('.facets__summary')?.textContent.trim())) d.open = true;
+      if (newFacets) {
+        // Compare by position: the label changes when it gains an active count.
+        const wasOpen = Array.from(facetsWrapper.querySelectorAll('details')).map((d) => d.open);
+        const focused = document.activeElement?.id;
+        facetsWrapper.innerHTML = newFacets.innerHTML;
+        facetsWrapper.querySelectorAll('details').forEach((d, index) => {
+          d.open = Boolean(wasOpen[index]);
         });
+        if (focused) document.getElementById(focused)?.focus();
       }
 
       window.history.pushState({}, '', url);
@@ -659,8 +660,8 @@ if (facetForm) {
     }
   };
 
-  facetForm.addEventListener('change', applyFacets);
-  facetForm.addEventListener('submit', (event) => {
+  facetsWrapper.addEventListener('change', applyFacets);
+  facetsWrapper.addEventListener('submit', (event) => {
     event.preventDefault();
     applyFacets();
   });

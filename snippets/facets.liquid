@@ -12,7 +12,8 @@
   endif
 -%}
 
-<div class="facets" id="FacetsWrapper">
+<div id="FacetsWrapper">
+<div class="facets">
   <form class="facets__form" id="FacetFiltersForm">
     {%- if results.terms -%}
       <input type="hidden" name="q" value="{{ results.terms | escape }}">
@@ -59,7 +60,7 @@
                   id="Filter-{{ filter.label | escape }}-GTE"
                   type="number"
                   name="{{ filter.min_value.param_name }}"
-                  value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                  {% if filter.min_value.value != nil %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
                   placeholder="{{ 'general.filters.from' | t }}"
                   min="0"
                   max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
@@ -70,7 +71,7 @@
                   id="Filter-{{ filter.label | escape }}-LTE"
                   type="number"
                   name="{{ filter.max_value.param_name }}"
-                  value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                  {% if filter.max_value.value != nil %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
                   placeholder="{{ 'general.filters.to' | t }}"
                   min="0"
                   max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
@@ -117,3 +118,4 @@
     <a href="{{ results_url }}" class="facet-pill">{{ 'general.filters.clear_all' | t }}</a>
   </div>
 {%- endif -%}
+</div>
