@@ -23,7 +23,7 @@
 - See-through header over a slideshow, hero or full-width video at the top of the homepage.
 - A choice between an edge-to-edge product grid and a spaced one.
 - Three complete styles, each with four colour schemes: Fashe, Fashe Soft and Fashe Night.
-- Volume and minimum quantity rules in the cart.
+- Minimum, maximum and step quantities on product pages and in the cart, where a product has them.
 - Shopify's standard storefront events, so apps and assistants can follow and update the cart.
 - A page template for questions and answers.
 
