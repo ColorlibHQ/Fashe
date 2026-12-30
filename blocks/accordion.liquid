@@ -4,11 +4,8 @@
     assign content = block.settings.page.content
   endif
 -%}
-<details class="product__accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
-  <summary>
-    {{ block.settings.heading | escape }}
-    {% render 'icon', name: 'chevron-down' %}
-  </summary>
+<details class="accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+  <summary>{{ block.settings.heading | escape }}{% render 'icon', name: 'plus' %}</summary>
   <div class="rte">{{ content }}</div>
 </details>
 

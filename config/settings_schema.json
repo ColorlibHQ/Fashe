@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Fashe",
-    "theme_version": "2.0.3",
+    "theme_version": "2.1.0",
     "theme_author": "Colorlib",
     "theme_documentation_url": "https://colorlib.com/wp/themes/fashe-free-shopify-ecommerce-theme/",
     "theme_support_url": "https://colorlib.com/wp/support/"
@@ -93,7 +93,7 @@
         "type": "font_picker",
         "id": "heading_font",
         "label": "t:settings_schema.typography.settings.heading_font.label",
-        "default": "assistant_n4"
+        "default": "instrument_sans_n5"
       },
       {
         "type": "select",
@@ -119,7 +119,7 @@
         "step": 1,
         "unit": "%",
         "label": "t:settings_schema.typography.settings.heading_tracking.label",
-        "default": -2
+        "default": -3
       },
       {
         "type": "range",
@@ -139,7 +139,7 @@
         "type": "font_picker",
         "id": "body_font",
         "label": "t:settings_schema.typography.settings.body_font.label",
-        "default": "assistant_n4"
+        "default": "instrument_sans_n4"
       },
       {
         "type": "range",
@@ -164,7 +164,7 @@
         "step": 40,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label",
-        "default": 1440
+        "default": 1600
       },
       {
         "type": "range",
@@ -206,6 +206,22 @@
   {
     "name": "t:settings_schema.product_cards.name",
     "settings": [
+      {
+        "type": "select",
+        "id": "card_layout",
+        "label": "t:settings_schema.product_cards.settings.card_layout.label",
+        "options": [
+          {
+            "value": "flush",
+            "label": "t:settings_schema.product_cards.settings.card_layout.options__1.label"
+          },
+          {
+            "value": "spaced",
+            "label": "t:settings_schema.product_cards.settings.card_layout.options__2.label"
+          }
+        ],
+        "default": "flush"
+      },
       {
         "type": "select",
         "id": "card_image_ratio",
@@ -287,6 +303,13 @@
         "id": "cart_notes",
         "label": "t:settings_schema.cart.settings.cart_notes.label",
         "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_installments",
+        "label": "t:settings_schema.cart.settings.cart_show_installments.label",
+        "info": "t:settings_schema.cart.settings.cart_show_installments.info",
+        "default": true
       },
       {
         "type": "checkbox",

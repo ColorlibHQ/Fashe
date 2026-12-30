@@ -1,0 +1,36 @@
+{%- comment -%}
+  Line item properties Shopify reads to email a gift card to someone else.
+  Usage, inside a product form: {% render 'gift-card-recipient', form: form, product: product %}
+{%- endcomment -%}
+{%- assign id = 'Recipient-' | append: product.id -%}
+<recipient-form class="recipient">
+  <input type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="true" disabled>
+  <input type="hidden" name="properties[__shopify_offset]" value="" data-recipient-offset disabled>
+
+  <label class="checkbox" for="{{ id }}-toggle">
+    <input type="checkbox" id="{{ id }}-toggle" data-recipient-toggle>
+    <span>{{ 'products.recipient.toggle' | t }}</span>
+  </label>
+
+  <div class="recipient__fields" data-recipient-fields hidden>
+    <div class="field">
+      <label class="field__label" for="{{ id }}-email">{{ 'products.recipient.email' | t }}</label>
+      <input type="email" id="{{ id }}-email" name="properties[Recipient email]" value="{{ form.email }}" autocomplete="off" required disabled>
+    </div>
+    <div class="field">
+      <label class="field__label" for="{{ id }}-name">{{ 'products.recipient.name' | t }}</label>
+      <input type="text" id="{{ id }}-name" name="properties[Recipient name]" value="{{ form.name }}" maxlength="255" autocomplete="off" disabled>
+    </div>
+    <div class="field">
+      <label class="field__label" for="{{ id }}-message">{{ 'products.recipient.message' | t }}</label>
+      <textarea id="{{ id }}-message" name="properties[Message]" maxlength="200" aria-describedby="{{ id }}-message-hint" disabled>{{ form.message }}</textarea>
+      <p class="field__hint" id="{{ id }}-message-hint">{{ 'products.recipient.message_hint' | t }}</p>
+    </div>
+    <div class="field">
+      <label class="field__label" for="{{ id }}-date">{{ 'products.recipient.send_on' | t }}</label>
+      {%- assign latest = 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%d' -%}
+      <input type="date" id="{{ id }}-date" name="properties[Send on]" value="{{ form.send_on }}" min="{{ 'now' | date: '%Y-%m-%d' }}" max="{{ latest }}" aria-describedby="{{ id }}-date-hint" disabled>
+      <p class="field__hint" id="{{ id }}-date-hint">{{ 'products.recipient.send_on_hint' | t }}</p>
+    </div>
+  </div>
+</recipient-form>

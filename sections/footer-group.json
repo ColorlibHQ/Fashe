@@ -5,33 +5,50 @@
     "footer": {
       "type": "footer",
       "blocks": {
+        "newsletter-1": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Letters, not noise",
+            "text": "<p>One email when something new arrives. Nothing in between.</p>"
+          }
+        },
         "menu-1": {
           "type": "menu",
-          "settings": { "heading": "Shop", "menu": "footer" }
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Explore",
+            "menu": "main-menu"
+          }
         },
         "text-1": {
           "type": "text",
           "settings": {
-            "heading": "About",
-            "text": "<p>Modern wardrobe essentials, made to last.</p>"
-          }
-        },
-        "newsletter-1": {
-          "type": "newsletter",
-          "settings": {
-            "heading": "Newsletter",
-            "text": "<p>New arrivals and offers, straight to your inbox.</p>"
+            "heading": "Visit",
+            "text": "<p>Add your address and opening hours here.</p>"
           }
         }
       },
-      "block_order": ["menu-1", "text-1", "newsletter-1"],
+      "block_order": [
+        "newsletter-1",
+        "menu-1",
+        "menu-2",
+        "text-1"
+      ],
       "settings": {
         "show_social": true,
         "show_payment_icons": true,
         "show_policy_links": true,
-        "color_scheme": "scheme_1"
+        "color_scheme": "scheme_3"
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }

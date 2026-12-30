@@ -1,54 +1,49 @@
 {%- liquid
-  assign products = section.settings.collection.products
+  assign collection = section.settings.collection
+  assign products = collection.products
   assign limit = section.settings.products_to_show
 -%}
 
 <section class="section color-{{ section.settings.color_scheme }} color-scheme">
-  <div class="page-width">
-    <div class="section-header">
+  <carousel-nav class="products-section">
+    <div class="section-header page-width">
       <div class="section-header__text">
         {%- if section.settings.eyebrow != blank -%}
-          <span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>
+          <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
         {%- if section.settings.heading != blank -%}
           <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
         {%- endif -%}
-        {%- if section.settings.description != blank -%}
-          <p>{{ section.settings.description }}</p>
+        {{ section.settings.description }}
+      </div>
+
+      <div class="section-header__actions">
+        {%- if section.settings.show_view_all and collection != blank -%}
+          <a href="{{ collection.url }}" class="text-link">
+            {{ section.settings.view_all_label | default: 'View all' | escape }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.layout == 'carousel' -%}
+          {% render 'carousel-controls' %}
         {%- endif -%}
       </div>
-
-      {%- if section.settings.show_view_all and section.settings.collection != blank -%}
-        <a href="{{ section.settings.collection.url }}" class="button button--outline button--small">
-          {{ section.settings.view_all_label | default: 'View all' }}
-        </a>
-      {%- endif -%}
     </div>
 
-    {%- if section.settings.layout == 'carousel' -%}
-      <div class="carousel" style="--carousel-item: 62%; --carousel-item-desktop: calc((100% - 3 * var(--grid-gap)) / {{ section.settings.columns }});">
-        {%- for product in products limit: limit -%}
-          {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 62vw' %}
-        {%- else -%}
-          {%- for i in (1..limit) -%}
-            {% render 'product-card' %}
-          {%- endfor -%}
+    <div
+      class="{% if section.settings.layout == 'carousel' %}carousel carousel--products{% else %}grid grid--products{% endif %}"
+      style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};"
+    >
+      {%- for product in products limit: limit -%}
+        <div data-animate>
+          {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+        </div>
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <div>{% render 'product-card' %}</div>
         {%- endfor -%}
-      </div>
-    {%- else -%}
-      <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};">
-        {%- for product in products limit: limit -%}
-          <div data-animate>
-            {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
-          </div>
-        {%- else -%}
-          {%- for i in (1..limit) -%}
-            <div>{% render 'product-card' %}</div>
-          {%- endfor -%}
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
-  </div>
+      {%- endfor -%}
+    </div>
+  </carousel-nav>
 </section>
 
 {% schema %}

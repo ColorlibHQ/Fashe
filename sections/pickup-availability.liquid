@@ -1,0 +1,68 @@
+{%- comment -%}
+  Fetched by assets/theme.js from /variants/{id}/?section_id=pickup-availability.
+{%- endcomment -%}
+{%- assign locations = product_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+<div data-pickup>
+  {%- if locations.size > 0 -%}
+    {%- assign closest = locations.first -%}
+    <div class="pickup">
+      {% render 'icon', name: 'store' %}
+      <div>
+        {%- if closest.available -%}
+          <p class="pickup__title">{{ 'products.pickup.available_at' | t: location: closest.location.name }}</p>
+          <p class="pickup__time">{{ closest.pick_up_time }}</p>
+        {%- else -%}
+          <p class="pickup__title">{{ 'products.pickup.unavailable_at' | t: location: closest.location.name }}</p>
+        {%- endif -%}
+        <button type="button" class="button--link" data-drawer-open="PickupDrawer">
+          {%- if locations.size > 1 -%}
+            {{ 'products.pickup.other_stores' | t }}
+          {%- else -%}
+            {{ 'products.pickup.store_info' | t }}
+          {%- endif -%}
+        </button>
+      </div>
+    </div>
+
+    <dialog class="drawer color-scheme" id="PickupDrawer" aria-labelledby="PickupDrawerTitle">
+      <div class="drawer__inner">
+        <header class="drawer__header">
+          <h2 class="drawer__title" id="PickupDrawerTitle" data-pickup-title></h2>
+          <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
+        </header>
+        <div class="drawer__body">
+          {%- if product_variant.title != 'Default Title' -%}
+            <p class="pickup__variant">{{ product_variant.title | escape }}</p>
+          {%- endif -%}
+          <ul class="pickup__list" role="list">
+            {%- for availability in locations -%}
+              <li>
+                <h3 class="pickup__title">{{ availability.location.name }}</h3>
+                <p class="inventory inventory--{% if availability.available %}in{% else %}out{% endif %}">
+                  {%- if availability.available -%}
+                    {{ 'products.pickup.available' | t }}, {{ availability.pick_up_time | downcase }}
+                  {%- else -%}
+                    {{ 'products.pickup.unavailable' | t }}
+                  {%- endif -%}
+                </p>
+                <address>{{ availability.location.address | format_address }}</address>
+                {%- if availability.location.address.phone != blank -%}
+                  <a href="tel:{{ availability.location.address.phone | remove: ' ' }}">{{ availability.location.address.phone }}</a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    </dialog>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.pickup-availability.name",
+  "settings": []
+}
+{% endschema %}

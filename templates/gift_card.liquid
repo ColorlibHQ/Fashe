@@ -1,44 +1,114 @@
+{%- assign gift_card_value = gift_card.initial_value | money -%}
+{%- assign gift_card_balance = gift_card.balance | money -%}
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    {%- assign gift_card_value = gift_card.initial_value | money -%}
     <title>{{ 'gift_cards.issued.title' | t: value: gift_card_value, shop: shop.name }}</title>
     <style>{% render 'theme-styles' %}</style>
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
-  <body class="template-gift-card">
-    <main class="section" style="display: grid; place-items: center; min-height: 100vh;">
-      <div class="page-width" style="max-width: 30rem; text-align: center;">
-        <h1 class="h3">{{ shop.name }}</h1>
-        <p class="eyebrow">{{ 'gift_cards.issued.subtext' | t }}</p>
-        <p class="h1">{{ gift_card.balance | money }}</p>
 
-        {%- if gift_card.enabled == false or gift_card.expired -%}
-          <p class="badge badge--sold-out">{{ 'gift_cards.issued.expired' | t }}</p>
-        {%- elsif gift_card.expires_on -%}
-          {%- assign gift_card_expiry = gift_card.expires_on | date: format: 'date' -%}
-          <p class="text-sm">{{ 'gift_cards.issued.expiration_date' | t: expires_on: gift_card_expiry }}</p>
+  <body class="template-gift-card color-scheme_1 color-scheme">
+    <main class="section page-width">
+      <div class="gift-card">
+        <h1 class="h3">{{ shop.name }}</h1>
+
+        {%- if gift_card.product.featured_image != blank -%}
+          <div class="media media--landscape gift-card__image">
+            {{
+              gift_card.product.featured_image
+              | image_url: width: 900
+              | image_tag: widths: '450, 900', sizes: '28rem', loading: 'eager', alt: ''
+            }}
+          </div>
         {%- endif -%}
 
-        <p class="field__label">{{ 'gift_cards.issued.gift_card_code' | t }}</p>
-        <p class="h4" style="letter-spacing: 0.1em;">{{ gift_card.code | format_code }}</p>
+        <p>{{ 'gift_cards.issued.subtext' | t }}</p>
+        <p class="h1">{{ gift_card_value }}</p>
 
-        <p class="text-sm" style="opacity: 0.7;">
-          {%- assign gift_card_balance = gift_card.balance | money -%}
-          {{ 'gift_cards.issued.remaining_html' | t: balance: gift_card_balance }}
-        </p>
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="badge">{{ 'gift_cards.issued.expired' | t }}</p>
+        {%- else -%}
+          {%- if gift_card.balance != gift_card.initial_value -%}
+            <p>{{ 'gift_cards.issued.remaining_html' | t: balance: gift_card_balance }}</p>
+          {%- endif -%}
+          {%- if gift_card.expires_on -%}
+            {%- assign gift_card_expiry = gift_card.expires_on | date: format: 'date' -%}
+            <p class="text-sm">{{ 'gift_cards.issued.expiration_date' | t: expires_on: gift_card_expiry }}</p>
+          {%- endif -%}
+        {%- endif -%}
 
-        <div class="button-group" style="justify-content: center; margin-top: var(--space-lg);">
+        <div
+          id="GiftCardQr"
+          class="gift-card__qr"
+          data-identifier="{{ gift_card.qr_identifier }}"
+          data-alt="{{ 'gift_cards.issued.qr_image_alt' | t | escape }}"
+        ></div>
+
+        <label class="field__label" for="GiftCardCode">{{ 'gift_cards.issued.gift_card_code' | t }}</label>
+        <input
+          type="text"
+          id="GiftCardCode"
+          class="gift-card__code"
+          value="{{ gift_card.code | format_code }}"
+          autocomplete="off"
+          readonly
+        >
+
+        {%- if gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}">
+            <img
+              src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
+              width="120"
+              height="40"
+              alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t | escape }}"
+              loading="lazy"
+            >
+          </a>
+        {%- endif -%}
+
+        <div class="button-group">
           <a href="{{ shop.url }}" class="button">{{ 'gift_cards.issued.shop_link' | t }}</a>
-          <button type="button" class="button button--outline" onclick="window.print()">
-            {{ 'gift_cards.issued.print_gift_card' | t }}
+          <button
+            type="button"
+            id="GiftCardCopy"
+            class="button button--outline"
+            data-copied="{{ 'gift_cards.issued.copy_code_success' | t | escape }}"
+          >
+            {{- 'gift_cards.issued.copy_code' | t -}}
+          </button>
+          <button type="button" id="GiftCardPrint" class="button button--outline">
+            {{- 'gift_cards.issued.print_gift_card' | t -}}
           </button>
         </div>
       </div>
     </main>
+
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const qr = document.getElementById('GiftCardQr');
+        const code = document.getElementById('GiftCardCode');
+        const copy = document.getElementById('GiftCardCopy');
+
+        if (window.QRCode) {
+          new QRCode(qr, { text: qr.dataset.identifier, width: 152, height: 152, imageAltText: qr.dataset.alt });
+        } else {
+          qr.hidden = true;
+        }
+
+        copy.addEventListener('click', async () => {
+          code.select();
+          await navigator.clipboard.writeText(code.value.replace(/\s/g, ''));
+          copy.textContent = copy.dataset.copied;
+        });
+
+        document.getElementById('GiftCardPrint').addEventListener('click', () => window.print());
+      });
+    </script>
   </body>
 </html>

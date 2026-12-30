@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "title": "Delivery"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "<p>Orders leave us within one working day. Delivery takes two to four days after that.</p>",
+            "open": true
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship abroad?",
+            "answer": "<p>Yes. Choose your country at the bottom of any page to see prices in your currency.</p>"
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "title": "Returns"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How long do I have to send something back?",
+            "answer": "<p>Thirty days from the day it arrives, unworn and with its labels.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I swap a size?",
+            "answer": "<p>Yes. Tell us the size you need when you start the return and we will send it as soon as yours is on its way.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "q1",
+        "q2",
+        "g2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "heading_size": "h1",
+        "text": "<p>Something missing? Write to us and we will help.</p>",
+        "button_label": "Contact us",
+        "color_scheme": "scheme_1"
+      }
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}

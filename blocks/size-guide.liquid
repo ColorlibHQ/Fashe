@@ -1,0 +1,113 @@
+{%- comment -%}
+  Opens a size table in a drawer. The table comes from a page when one is chosen,
+  otherwise from the plain text setting: one row per line, cells split by commas.
+{%- endcomment -%}
+{%- liquid
+  assign show_guide = true
+  if block.settings.option_name != blank
+    assign show_guide = false
+    assign wanted = block.settings.option_name | downcase | strip
+    for option in product.options_with_values
+      assign option_name = option.name | downcase | strip
+      if option_name == wanted
+        assign show_guide = true
+      endif
+    endfor
+  endif
+  if block.settings.page == blank and block.settings.table == blank
+    assign show_guide = false
+  endif
+-%}
+{%- if show_guide -%}
+  {%- assign dialog_id = 'SizeGuide-' | append: block.id -%}
+  <div class="size-guide" {{ block.shopify_attributes }}>
+    <button type="button" class="size-guide__open button--link" data-drawer-open="{{ dialog_id }}">
+      {% render 'icon', name: 'ruler' %}
+      {{ block.settings.label | escape }}
+    </button>
+
+    <dialog class="drawer color-scheme" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+      <div class="drawer__inner">
+        <header class="drawer__header">
+          <h2 class="drawer__title" id="{{ dialog_id }}-title">{{ block.settings.label | escape }}</h2>
+          <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
+        </header>
+        <div class="drawer__body rte">
+          {%- if block.settings.page != blank -%}
+            {{ block.settings.page.content }}
+          {%- else -%}
+            {%- assign rows = block.settings.table | escape | newline_to_br | split: '<br />' -%}
+            <div class="table-scroll" tabindex="0">
+              <table class="size-guide__table">
+                {%- for row in rows -%}
+                  {%- assign cells = row | strip | split: ',' -%}
+                  {%- if cells.size > 0 -%}
+                    <tr>
+                      {%- for cell in cells -%}
+                        {%- if forloop.parentloop.first -%}
+                          <th scope="col">{{ cell | strip }}</th>
+                        {%- elsif forloop.first -%}
+                          <th scope="row">{{ cell | strip }}</th>
+                        {%- else -%}
+                          <td>{{ cell | strip }}</td>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </tr>
+                  {%- endif -%}
+                {%- endfor -%}
+              </table>
+            </div>
+            {{ block.settings.note }}
+          {%- endif -%}
+        </div>
+      </div>
+    </dialog>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.size-guide.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.size-guide.settings.label.label",
+      "default": "Size guide"
+    },
+    {
+      "type": "text",
+      "id": "option_name",
+      "label": "t:blocks.size-guide.settings.option_name.label",
+      "info": "t:blocks.size-guide.settings.option_name.info",
+      "default": "Size"
+    },
+    {
+      "type": "page",
+      "id": "page",
+      "label": "t:blocks.size-guide.settings.page.label",
+      "info": "t:blocks.size-guide.settings.page.info"
+    },
+    {
+      "type": "textarea",
+      "id": "table",
+      "label": "t:blocks.size-guide.settings.table.label",
+      "info": "t:blocks.size-guide.settings.table.info",
+      "default": "Size, Bust, Waist, Hips\nXS, 80 cm, 62 cm, 88 cm\nS, 84 cm, 66 cm, 92 cm\nM, 88 cm, 70 cm, 96 cm\nL, 94 cm, 76 cm, 102 cm\nXL, 100 cm, 82 cm, 108 cm"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "t:blocks.size-guide.settings.note.label",
+      "default": "<p>Between two sizes? Take the larger one for a relaxed fit.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.size-guide.presets.preset__1.name"
+    }
+  ]
+}
+{% endschema %}

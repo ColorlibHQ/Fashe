@@ -1,5 +1,42 @@
 # Changelog
 
+## 2.1.0 — unreleased
+
+### Read before updating
+- **Customer accounts.** Shopify has deprecated legacy customer accounts, so this version no
+  longer contains the old login, register, order and address pages. A store that still uses
+  legacy accounts is moved to Shopify's current customer accounts when it publishes a theme
+  without those pages. Customers then sign in with a code sent by email instead of a password.
+- **New design.** Homepage, product page, header, footer and cards have new layouts. Add 2.1
+  next to your live theme, set it up in the editor, then publish it.
+
+### Added
+- Sections: slideshow, video, questions and answers, testimonials, collection index, and
+  local pickup availability.
+- Size guide block for product pages, filled in from a simple table or a page. It appears only
+  on products that have a size option.
+- Gift cards: send to someone else, with a message and a delivery date. The gift card page now
+  has a QR code, a copy button and Apple Wallet.
+- Shop Pay Installments on the product page and in the cart, for stores that have it.
+- Quick add for products with sizes: choose the size on the card without opening the product.
+- Shopify's account menu in the header, and collection photos in mega menus.
+- See-through header over a slideshow, hero or full-width video at the top of the homepage.
+- A choice between an edge-to-edge product grid and a spaced one.
+- Three complete styles, each with four colour schemes: Fashe, Fashe Soft and Fashe Night.
+- Volume and minimum quantity rules in the cart.
+- Shopify's standard storefront events, so apps and assistants can follow and update the cart.
+- A page template for questions and answers.
+
+### Changed
+- New typography and colours. Every text and button colour in the three styles meets WCAG AA.
+- Filters are in a drawer on every screen size, show the number of matching products, and are
+  announced to screen readers.
+- Changing a variant updates price, stock, instalments and pickup without reloading the page.
+
+### Removed
+- Legacy customer account templates and sections (see above).
+- 134 shop texts that nothing used.
+
 ## 2.0.3 — 2026-12-30
 
 ### Fixed

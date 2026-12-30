@@ -1,40 +1,34 @@
-<section class="section color-{{ section.settings.color_scheme }} color-scheme">
-  <div class="page-width">
-    <h1 class="h1">{{ 'sections.cart.title' | t }}</h1>
+<section class="section section--listing color-{{ section.settings.color_scheme }} color-scheme">
+  <s-view-event view-event-trigger="connect" view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"></s-view-event>
 
-    {%- if cart == empty -%}
-      <div class="cart-empty">
+  <cart-page class="cart page-width">
+    <h1>{{ 'sections.cart.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="empty">
         <p class="h3">{{ 'sections.cart.empty' | t }}</p>
         <p>{{ 'sections.cart.empty_subtext' | t }}</p>
         <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'general.continue_shopping' | t }}</a>
       </div>
     {%- else -%}
-      <cart-page>
-        <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-page__layout" novalidate>
-          <div>
-            {% render 'cart-items', context: 'page' %}
-          </div>
-
-          <aside>
-            {% render 'cart-summary', context: 'page', form_id: 'CartPageForm' %}
-            <noscript>
-              <button type="submit" name="update" class="button button--outline button--full" style="margin-top: 1rem;">
-                {{ 'sections.cart.update' | t }}
-              </button>
-            </noscript>
-            <button type="submit" name="checkout" class="button button--full" style="margin-top: 1rem;">
-              {{ 'sections.cart.checkout' | t }}
-            </button>
-            <p style="margin-top: 1rem; text-align: center;">
-              <a href="{{ routes.all_products_collection_url }}" class="button--link text-sm">
-                {{ 'sections.cart.continue_shopping' | t }}
-              </a>
-            </p>
-          </aside>
+      <div class="cart__layout">
+        <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" novalidate>
+          {% render 'cart-items', context: 'page' %}
+          <noscript>
+            <button type="submit" name="update" class="button button--outline">{{ 'sections.cart.update' | t }}</button>
+          </noscript>
         </form>
-      </cart-page>
+
+        <aside class="cart__summary">
+          {% render 'cart-summary', context: 'page', form_id: 'CartPageForm' %}
+          <button type="submit" name="checkout" form="CartPageForm" class="button button--full">
+            {{ 'sections.cart.checkout' | t }}
+          </button>
+          <a href="{{ routes.all_products_collection_url }}" class="text-link">{{ 'sections.cart.continue_shopping' | t }}</a>
+        </aside>
+      </div>
     {%- endif -%}
-  </div>
+  </cart-page>
 </section>
 
 {% schema %}

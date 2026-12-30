@@ -43,11 +43,6 @@
   }
 {%- endfor -%}
 
-.color-scheme {
-  color: rgb(var(--color-text));
-  background-color: rgb(var(--color-background));
-}
-
 :root {
   --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
   --font-body-weight: {{ body_font.weight }};
@@ -61,21 +56,21 @@
   {%- assign hs = settings.heading_scale | divided_by: 100.0 -%}
   {%- assign bs = settings.body_scale | divided_by: 100.0 -%}
 
-  --text-xs: {{ 0.75 | times: bs }}rem;
+  --text-xs: {{ 0.8125 | times: bs }}rem;
   --text-sm: {{ 0.875 | times: bs }}rem;
   --text-base: {{ 1.0 | times: bs }}rem;
   --text-lg: {{ 1.125 | times: bs }}rem;
 
-  --text-h0: clamp({{ 2.5 | times: hs }}rem, {{ 6 | times: hs }}vw, {{ 5.5 | times: hs }}rem);
-  --text-h1: clamp({{ 2.0 | times: hs }}rem, {{ 4.5 | times: hs }}vw, {{ 3.5 | times: hs }}rem);
-  --text-h2: clamp({{ 1.6 | times: hs }}rem, {{ 3.2 | times: hs }}vw, {{ 2.5 | times: hs }}rem);
-  --text-h3: {{ 1.5 | times: hs }}rem;
+  --text-h0: clamp({{ 3.0 | times: hs }}rem, {{ 8.2 | times: hs }}vw, {{ 8.5 | times: hs }}rem);
+  --text-h1: clamp({{ 2.25 | times: hs }}rem, {{ 4.6 | times: hs }}vw, {{ 4.5 | times: hs }}rem);
+  --text-h2: clamp({{ 1.75 | times: hs }}rem, {{ 3.0 | times: hs }}vw, {{ 2.875 | times: hs }}rem);
+  --text-h3: clamp({{ 1.3125 | times: hs }}rem, {{ 1.7 | times: hs }}vw, {{ 1.625 | times: hs }}rem);
   --text-h4: {{ 1.25 | times: hs }}rem;
-  --text-h5: {{ 1.125 | times: hs }}rem;
-  --text-h6: {{ 1.0 | times: hs }}rem;
+  --text-h5: {{ 1.0625 | times: hs }}rem;
+  --text-index: clamp({{ 2.0 | times: hs }}rem, {{ 6.4 | times: hs }}vw, {{ 6.25 | times: hs }}rem);
 
   --page-width: {{ settings.page_width }}px;
-  --page-gutter: 1.25rem;
+  --page-gutter: 1rem;
   --section-gap: {{ settings.spacing_sections }}px;
 
   --space-xs: 0.5rem;
@@ -84,18 +79,31 @@
   --space-lg: 2.5rem;
   --space-xl: 4rem;
   --space-2xl: 6rem;
-  --section-padding: clamp(2.5rem, 6vw, 5rem);
-  --grid-gap: clamp(0.75rem, 2vw, 1.5rem);
+  --section-padding: clamp(3.25rem, 7vw, 6.5rem);
+  --grid-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+
+  {% if settings.card_layout == 'spaced' %}
+    --card-gap: var(--grid-gap);
+    --card-pad: 0rem;
+    --products-gutter: var(--page-gutter);
+    --products-width: var(--page-width);
+  {% else %}
+    --card-gap: 2px;
+    --card-pad: 0.75rem;
+    --products-gutter: 0rem;
+    --products-width: none;
+  {% endif %}
 
   --radius-base: {{ settings.radius_base }}px;
   --radius-media: {{ settings.radius_media }}px;
 
   --logo-width: {{ settings.logo_width }}px;
 
-  --color-error: 194 61 46;
-  --color-success: 42 122 78;
+  --color-error: 190 40 30;
+  --color-success: 38 118 74;
+  --color-warning: 214 142 20;
 }
 
 @media screen and (min-width: 990px) {
-  :root { --page-gutter: 2.5rem; }
+  :root { --page-gutter: 2rem; }
 }

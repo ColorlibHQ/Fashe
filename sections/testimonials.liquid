@@ -1,0 +1,149 @@
+<section class="section color-{{ section.settings.color_scheme }} color-scheme">
+  <carousel-nav class="testimonials page-width">
+    <div class="section-header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {% render 'carousel-controls' %}
+    </div>
+
+    <ul class="carousel" role="list" style="--carousel-item: 88%; --carousel-item-desktop: calc((100% - (var(--per-row) - 1) * var(--grid-gap)) / var(--per-row)); --per-row: {{ section.settings.per_row }};">
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        <li {{ block.shopify_attributes }}>
+          <figure class="testimonial">
+            {%- if block.settings.rating > 0 -%}
+              {%- assign percent = block.settings.rating | divided_by: 5.0 | times: 100 -%}
+              <span class="rating__stars" role="img" aria-label="{{ 'products.product.rating_html' | t: rating_value: block.settings.rating, rating_max: 5 }}" style="--percent: {{ percent }}%;">★★★★★</span>
+            {%- endif -%}
+            <blockquote>{{ block.settings.quote }}</blockquote>
+            <figcaption class="testimonial__author">
+              {{ block.settings.author | escape }}
+              {%- if block.settings.detail != blank -%}
+                <span>{{ block.settings.detail | escape }}</span>
+              {%- endif -%}
+            </figcaption>
+            {%- if product != blank -%}
+              <a class="testimonial__product" href="{{ product.url }}">
+                {%- if product.featured_image -%}
+                  <span class="media media--portrait">
+                    {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '80, 160, 200', sizes: '3.5rem', alt: '' }}
+                  </span>
+                {%- endif -%}
+                <span>{{ product.title | escape }}</span>
+              </a>
+            {%- endif -%}
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </carousel-nav>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "tag": "div",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.testimonials.settings.heading.label",
+      "default": "What customers say"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.testimonials.settings.heading_size.label",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.testimonials.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.testimonials.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.testimonials.settings.heading_size.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "per_row",
+      "label": "t:sections.testimonials.settings.per_row.label",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.testimonials.settings.color_scheme.label",
+      "default": "scheme_2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "t:sections.testimonials.blocks.testimonial.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.quote.label",
+          "default": "<p>Paste something a customer wrote about your store or a product.</p>"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.author.label",
+          "default": "Customer name"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.detail.label",
+          "info": "t:sections.testimonials.blocks.testimonial.settings.detail.info"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.rating.label",
+          "info": "t:sections.testimonials.blocks.testimonial.settings.rating.info",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.product.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonials.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

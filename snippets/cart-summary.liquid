@@ -31,14 +31,27 @@
 
   <div class="cart-summary__row cart-summary__total">
     <span>{{ 'sections.cart.subtotal' | t }}</span>
-    <span>{{ cart.total_price | money_with_currency }}</span>
+    <span data-cart-subtotal>{{ cart.total_price | money_with_currency }}</span>
   </div>
 
-  <p class="text-xs" style="opacity: 0.65;">{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}</p>
+  <p class="cart-summary__note">
+    {%- if cart.taxes_included -%}
+      {{ 'sections.cart.shipping_at_checkout' | t }}
+    {%- else -%}
+      {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+    {%- endif -%}
+  </p>
+
+  {%- if settings.cart_show_installments -%}
+    {%- assign installments_form_id = 'CartInstallments-' | append: context -%}
+    {%- form 'cart', cart, id: installments_form_id -%}
+      {{ form | payment_terms }}
+    {%- endform -%}
+  {%- endif -%}
 
   {%- if settings.cart_notes -%}
     <details class="cart-note">
-      <summary class="text-sm">{{ 'sections.cart.note' | t }}</summary>
+      <summary>{{ 'sections.cart.note' | t }}</summary>
       <label class="visually-hidden" for="CartNote-{{ context }}">{{ 'sections.cart.note' | t }}</label>
       <textarea id="CartNote-{{ context }}" name="note" form="{{ form_id }}">{{ cart.note }}</textarea>
     </details>

@@ -1,0 +1,6 @@
+{%- comment -%} Usage: style="{% render 'swatch-style', swatch: value.swatch %}" {%- endcomment -%}
+{%- if swatch.image -%}
+  background-image: url({{ swatch.image | image_url: width: 80 }});
+{%- elsif swatch.color -%}
+  background-color: {{ swatch.color }};
+{%- endif -%}

@@ -1,42 +1,19 @@
-<section class="section color-{{ section.settings.color_scheme }} color-scheme">
-  <div class="page-width">
-    <div
-      class="image-with-text"
-      style="
-        display: grid;
-        gap: var(--space-lg);
-        align-items: {{ section.settings.vertical_alignment }};
-      "
-    >
-      <style>
-        @media screen and (min-width: 750px) {
-          #shopify-section-{{ section.id }} .image-with-text {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--space-2xl);
-          }
-          {% if section.settings.image_position == 'right' %}
-            #shopify-section-{{ section.id }} .image-with-text__media { order: 2; }
-          {% endif %}
-        }
-      </style>
+<section class="{% if section.settings.width == 'page' %}section {% endif %}color-{{ section.settings.color_scheme }} color-scheme">
+  <div class="split split--{{ section.settings.width }} split--image-{{ section.settings.image_position }}{% if section.settings.width == 'page' %} page-width{% endif %}" style="--align: {{ section.settings.vertical_alignment }};">
+    <div class="split__media media media--{{ section.settings.image_ratio }}">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200, 1500, 1800', sizes: '(min-width: 750px) 55vw, 100vw', alt: section.settings.image.alt
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
 
-      <div class="image-with-text__media" data-animate>
-        <div class="media media--{{ section.settings.image_ratio }}">
-          {%- if section.settings.image != blank -%}
-            {{
-              section.settings.image
-              | image_url: width: 1500
-              | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200, 1500', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.image.alt
-            }}
-          {%- else -%}
-            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
-          {%- endif -%}
-        </div>
-      </div>
-
-      <div class="image-with-text__content stack" data-animate>
-        {% content_for 'blocks' %}
-      </div>
+    <div class="split__content stack" data-animate>
+      {% content_for 'blocks' %}
     </div>
   </div>
 </section>
@@ -58,6 +35,22 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:sections.image-with-text.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:sections.image-with-text.settings.width.label",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:sections.image-with-text.settings.width.options__1.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.image-with-text.settings.width.options__2.label"
+        }
+      ],
+      "default": "page"
     },
     {
       "type": "select",

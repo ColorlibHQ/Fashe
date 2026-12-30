@@ -1,77 +1,52 @@
-{%- liquid
-  assign media_count = product.media.size
--%}
+{%- assign media_count = product.media.size -%}
 
-<section class="section color-{{ section.settings.color_scheme }} color-scheme">
-  <div class="page-width">
-    <div class="product">
-      <div class="product__media">
-        {%- if media_count > 0 -%}
-          <product-gallery>
-            <div
-              class="product__media-list product__media-scroller product__media-list--{{ section.settings.media_layout }}"
-              id="ProductMedia-{{ section.id }}"
-            >
-              {%- for media in product.media -%}
-                {%- liquid
-                  assign media_loading = 'lazy'
-                  assign media_priority = 'auto'
-                  if forloop.first
-                    assign media_loading = 'eager'
-                    assign media_priority = 'high'
-                  endif
-                -%}
-                <div class="media media--{{ section.settings.media_ratio }}" data-media-id="{{ media.id }}">
-                  {%- case media.media_type -%}
-                    {%- when 'image' -%}
-                      {{
-                        media
-                        | image_url: width: 1946
-                        | image_tag:
-                          loading: media_loading,
-                          fetchpriority: media_priority,
-                          widths: '350, 550, 750, 1100, 1500, 1946',
-                          sizes: '(min-width: 990px) 55vw, 100vw',
-                          alt: media.alt
-                      }}
-                    {%- when 'video' -%}
-                      {{ media | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '1100x' }}
-                    {%- when 'external_video' -%}
-                      {{ media | external_video_tag: loading: 'lazy' }}
-                    {%- when 'model' -%}
-                      {{ media | model_viewer_tag }}
-                  {%- endcase -%}
-                </div>
-              {%- endfor -%}
-            </div>
+<section class="section section--product color-{{ section.settings.color_scheme }} color-scheme">
+  <s-view-event view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}"></s-view-event>
 
-            {%- if media_count > 1 -%}
-              <div class="slideshow__dots" role="tablist" aria-label="{{ 'products.product.media_gallery' | t }}">
-                {%- for media in product.media -%}
-                  <button
-                    type="button"
-                    class="slideshow__dot"
-                    role="tab"
-                    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-                    aria-label="{{ 'general.accessibility.slide_of' | t: current: forloop.index, total: media_count }}"
-                    data-index="{{ forloop.index0 }}"
-                  ></button>
-                {%- endfor -%}
-              </div>
+  <div class="product page-width">
+    <div class="product__media">
+      {%- if media_count > 0 -%}
+        <product-gallery>
+          <div
+            class="product__media-scroller product__media-scroller--{{ section.settings.media_layout }}"
+            id="ProductMedia-{{ section.id }}"
+            aria-label="{{ 'products.product.media_gallery' | t }}"
+            role="group"
+          >
+            {%- assign featured_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+            {%- if featured_media -%}
+              {% render 'product-media', media: featured_media, ratio: section.settings.media_ratio, first: true, title: product.title %}
             {%- endif -%}
-          </product-gallery>
-        {%- else -%}
-          <div class="media media--portrait">
-            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- for media in product.media -%}
+              {%- unless media.id == featured_media.id -%}
+                {% render 'product-media', media: media, ratio: section.settings.media_ratio, first: false, title: product.title %}
+              {%- endunless -%}
+            {%- endfor -%}
           </div>
-        {%- endif -%}
-      </div>
 
-      <div class="product__info{% if section.settings.sticky_info %} product__info--sticky{% endif %}">
-        <product-info data-url="{{ product.url }}" data-section="{{ section.id }}">
-          {% content_for 'blocks' %}
-        </product-info>
-      </div>
+          {%- if media_count > 1 -%}
+            <p class="product__media-count" aria-hidden="true">
+              <span data-gallery-current>1</span> / {{ media_count }}
+            </p>
+          {%- endif -%}
+        </product-gallery>
+      {%- else -%}
+        <div class="media media--portrait">
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="product__info{% if section.settings.sticky_info %} product__info--sticky{% endif %}">
+      <product-info
+        data-url="{{ product.url }}"
+        data-section="{{ section.id }}"
+        data-product-id="{{ product.id }}"
+        data-product-title="{{ product.title | escape }}"
+        data-product-handle="{{ product.handle }}"
+      >
+        {% content_for 'blocks' %}
+      </product-info>
     </div>
   </div>
 </section>
@@ -105,7 +80,7 @@
           "label": "t:sections.main-product.settings.media_layout.options__2.label"
         }
       ],
-      "default": "stacked"
+      "default": "grid"
     },
     {
       "type": "select",
@@ -159,6 +134,9 @@
         },
         {
           "type": "variant-picker"
+        },
+        {
+          "type": "size-guide"
         },
         {
           "type": "quantity"

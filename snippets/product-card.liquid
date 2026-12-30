@@ -2,7 +2,6 @@
   Usage: {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
 {%- endcomment -%}
 {%- liquid
-  assign ratio_class = ''
   case settings.card_image_ratio
     when 'square'
       assign ratio_class = 'media--square'
@@ -21,13 +20,38 @@
   <div class="card">
     <div class="card__media">
       <div class="media {{ ratio_class }}">
-        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
       </div>
     </div>
-    <p class="card__title">{{ 'onboarding.product_title' | t }}</p>
-    <div class="price"><span>{{ 1999 | money }}</span></div>
+    <div class="card__info">
+      <p class="card__title">{{ 'onboarding.product_title' | t }}</p>
+      <div class="price"><span>{{ 1999 | money }}</span></div>
+    </div>
   </div>
 {%- else -%}
+  {%- liquid
+    # Quick add works from the card when at most one option needs choosing.
+    assign choices = 0
+    assign choice_index = 0
+    for option in product.options_with_values
+      if option.values.size > 1
+        assign choices = choices | plus: 1
+        assign choice_index = forloop.index0
+      endif
+    endfor
+    assign quick_add = 'none'
+    if settings.card_quick_add and product.available
+      assign quick_add = 'link'
+      if product.gift_card? == false and product.requires_selling_plan == false
+        if product.variants.size == 1
+          assign quick_add = 'direct'
+        elsif choices == 1 and product.variants.size <= 12
+          assign quick_add = 'choices'
+        endif
+      endif
+    endif
+  -%}
+
   <div class="card">
     <div class="card__media">
       <a href="{{ product.url }}" tabindex="-1" aria-hidden="true" class="media {{ ratio_class }}">
@@ -55,7 +79,7 @@
             }}
           {%- endif -%}
         {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {%- endif -%}
       </a>
 
@@ -67,69 +91,88 @@
         {%- endif -%}
       </div>
 
-      {%- if settings.card_quick_add and product.available -%}
-        <div class="card__quick-add">
-          {%- if product.variants.size == 1 and product.selected_or_first_available_variant.available -%}
-            <product-form>
-              {%- form 'product', product, id: null, class: 'card__quick-add-form' -%}
-                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                <button
-                  type="submit"
-                  name="add"
-                  class="button button--small button--full"
-                  aria-label="{{ 'products.product.quick_add_for' | t: title: product.title | escape }}"
-                >
-                  <span>{{ 'products.product.quick_add' | t }}</span>
-                </button>
-              {%- endform -%}
-            </product-form>
-          {%- else -%}
-            <a href="{{ product.url }}" class="button button--small button--full button--outline">
-              {{ 'products.product.choose_options' | t }}
-            </a>
-          {%- endif -%}
-        </div>
+      {%- if quick_add == 'link' -%}
+        <a href="{{ product.url }}" class="quick-add__toggle" tabindex="-1" aria-hidden="true">
+          {% render 'icon', name: 'plus' %}
+        </a>
+      {%- elsif quick_add != 'none' -%}
+        <product-form class="quick-add">
+          {%- form 'product', product, id: null, class: 'quick-add__form' -%}
+            {%- if quick_add == 'direct' -%}
+              <button
+                type="submit"
+                name="id"
+                value="{{ product.selected_or_first_available_variant.id }}"
+                class="quick-add__toggle"
+                aria-label="{{ 'products.product.quick_add_for' | t: title: product.title | escape }}"
+              >
+                {% render 'icon', name: 'plus' %}
+              </button>
+            {%- else -%}
+              <button
+                type="button"
+                class="quick-add__toggle"
+                data-quick-add-toggle
+                aria-expanded="false"
+                aria-label="{{ 'products.product.quick_add_options' | t: title: product.title | escape }}"
+              >
+                {% render 'icon', name: 'plus' %}
+              </button>
+              <div class="quick-add__choices">
+                {%- for variant in product.variants -%}
+                  {%- assign choice = variant.options[choice_index] -%}
+                  <button
+                    type="submit"
+                    name="id"
+                    value="{{ variant.id }}"
+                    aria-label="{{ 'products.product.quick_add_variant' | t: title: product.title, variant: choice | escape }}"
+                    {% unless variant.available %}disabled{% endunless %}
+                  >
+                    {{- choice | escape -}}
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+          <p class="quick-add__error" data-form-error role="alert" hidden></p>
+        </product-form>
       {%- endif -%}
     </div>
 
-    {%- if settings.card_show_vendor and product.vendor != blank -%}
-      <div class="card__vendor">{{ product.vendor }}</div>
-    {%- endif -%}
+    <div class="card__info">
+      {%- if settings.card_show_vendor and product.vendor != blank -%}
+        <p class="card__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
 
-    <h3 class="card__title">
-      <a href="{{ product.url }}">{{ product.title | escape }}</a>
-    </h3>
+      <h3 class="card__title">
+        <a href="{{ product.url }}">{{ product.title | escape }}</a>
+      </h3>
 
-    {% render 'price', product: product %}
+      {% render 'price', product: product %}
 
-    {%- if settings.card_show_rating -%}
-      {% render 'rating', product: product %}
-    {%- endif -%}
+      {%- if settings.card_show_rating -%}
+        {% render 'rating', product: product %}
+      {%- endif -%}
 
-    {%- if settings.card_show_swatches -%}
-      {%- for option in product.options_with_values -%}
-        {%- if option.values.first.swatch -%}
-          <div class="card__swatches">
-            {%- for value in option.values limit: 5 -%}
-              <span
-                class="swatch"
-                title="{{ value.name | escape }}"
-                style="
-                  {%- if value.swatch.image -%}
-                    background-image: url({{ value.swatch.image | image_url: width: 40 }});
-                  {%- elsif value.swatch.color -%}
-                    background-color: {{ value.swatch.color }};
-                  {%- endif -%}
-                "
-              ></span>
-            {%- endfor -%}
-            {%- if option.values.size > 5 -%}
-              <span class="swatch swatch--more">+{{ option.values.size | minus: 5 }}</span>
-            {%- endif -%}
-          </div>
-          {%- break -%}
-        {%- endif -%}
-      {%- endfor -%}
-    {%- endif -%}
+      {%- if settings.card_show_swatches -%}
+        {%- for option in product.options_with_values -%}
+          {%- if option.values.size > 1 and option.values.first.swatch -%}
+            <div class="card__swatches">
+              {%- for value in option.values limit: 5 -%}
+                <span
+                  class="swatch"
+                  title="{{ value.name | escape }}"
+                  style="{% render 'swatch-style', swatch: value.swatch %}"
+                ></span>
+              {%- endfor -%}
+              {%- if option.values.size > 5 -%}
+                <span class="swatch--more">+{{ option.values.size | minus: 5 }}</span>
+              {%- endif -%}
+            </div>
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
   </div>
 {%- endif -%}

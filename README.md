@@ -16,7 +16,7 @@
   <img alt="Shopify theme check: 0 offenses" src="https://img.shields.io/badge/theme%20check-0%20offenses-success">
   <img alt="Online Store 2.0" src="https://img.shields.io/badge/Online%20Store-2.0%20theme%20blocks-5A31F4">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
-  <img alt="Theme size 98 KB" src="https://img.shields.io/badge/size-98%20KB-informational">
+  <img alt="Theme size 110 KB" src="https://img.shields.io/badge/size-110%20KB-informational">
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ demonstrated there; on a real store they run against Shopify's own APIs.
 | <img src=".github/screenshots/collection-page.jpg" width="420" alt="Collection page with category, colour, size and price filters"> | <img src=".github/screenshots/product-page.jpg" width="420" alt="Product page with colour swatches, size picker and collapsible rows"> |
 | **Collection page** — filter by category, colour, price and size | **Product page** — built from movable theme blocks |
 | <img src=".github/screenshots/cart-drawer.jpg" width="420" alt="Ajax cart drawer sliding in over the storefront"> | <img src=".github/screenshots/blog-page.jpg" width="420" alt="Blog listing page"> |
-| **Cart drawer** — ajax, no page reload | **Blog** — with an about page and full customer accounts too |
+| **Cart drawer** — ajax, no page reload | **Blog** — with an about page |
 
 <p align="center">
   <img src=".github/screenshots/mobile-view.jpg" width="270" alt="Fashe Shopify theme on a mobile phone: drawer navigation and a full-bleed hero">
@@ -53,27 +53,29 @@ demonstrated there; on a real store they run against Shopify's own APIs.
 
 ## What you get
 
-- **Three homepage layouts** — full-width hero, promotional, and a split layout with fixed
-  side navigation.
+- **A homepage built around photos** — full-screen slideshow with a see-through header,
+  edge-to-edge product grid, a large category index and full-width stories.
+- **Three complete styles** — Fashe (white and vermilion), Fashe Soft (lilac, rounded) and
+  Fashe Night (near-black and lime). Each has four colour schemes you can apply per section.
 - **Filterable catalogue** — category, colour, price and size, with sorting, through
   Shopify's free Search & Discovery app.
-- **Product pages built from blocks** — title, price, variant picker, quantity, buy
-  buttons, stock status, description and collapsible rows, each movable in the editor.
-- **Ajax cart drawer** with quick add straight from the product grid.
-- **Predictive search** — product, collection, article and page suggestions as you type.
+- **Product pages built from blocks** — title, price, variant picker, size guide, quantity,
+  buy buttons, stock status, description and collapsible rows, each movable in the editor.
+- **Quick add with sizes** — pick a size on the product card and it goes to the cart drawer.
+- **Gift cards** — recipient, message and delivery date, with a QR code on the card itself.
+- **Local pickup and Shop Pay Installments**, shown when your store has them switched on.
+- **Predictive search** — products, collections, articles and pages as you type.
 - **Colour and image swatches** driven by your own Shopify product options.
+- **Slideshow, video, questions and answers, testimonials** and 15 other sections to add.
 - **Multi-currency and multi-language** through Shopify Markets.
-- **Blog, about, contact** and the full set of customer account pages.
-- **Four editable colour schemes**, applied per section, plus font pickers and layout
-  controls.
 
 ## What it is, technically
 
-Fashe 2.0 is a **theme-blocks theme** — the newest Shopify theme architecture, the same
+Fashe 2.1 is a **theme-blocks theme** — the newest Shopify theme architecture, the same
 generation as Shopify's Horizon themes. Merchants can add, remove, reorder and nest blocks
 inside sections directly in the theme editor, including on the product page.
 
-| | Fashe 1.x (2018) | Fashe 2.0 |
+| | Fashe 1.x (2018) | Fashe 2.1 |
 |---|---|---|
 | `shopify theme check` | 48 errors, 21 warnings | **0** |
 | Architecture | Vintage (pre Online Store 2.0) | Theme blocks + JSON templates + section groups |
@@ -81,7 +83,7 @@ inside sections directly in the theme editor, including on the product page.
 | Stylesheets on the homepage | 19 | 1 |
 | Scripts on the homepage | 34 | 1 (ES module) |
 | jQuery | 3.2.1 | none |
-| CSS framework | Bootstrap 4 | none — ~1,600 lines of plain CSS |
+| CSS framework | Bootstrap 4 | none — ~1,400 lines of plain CSS |
 | Carousels | Slick + Owl + bxSlider | CSS scroll-snap |
 | Lightbox / popups | Lightbox2, Magnific Popup, SweetAlert, Toastr | native `<dialog>` |
 | Icons | 4 icon fonts (Font Awesome, Themify, Linearicons, Elegant) | inline SVG |
@@ -89,11 +91,11 @@ inside sections directly in the theme editor, including on the product page.
 | External CDNs | 4 (bootstrapcdn, jsdelivr, cdnjs ×2) | none |
 | Currency switching | Hard-coded currency list | Shopify Markets |
 | Filtering | none | Search & Discovery filters |
-| Translatable editor labels | partial | all 386 |
+| Translatable editor labels | partial | all 509 |
 | `{% include %}` (deprecated) | 148 uses | 0 — `{% render %}` throughout |
 | Cart | Page reload | Ajax cart drawer via the Section Rendering API |
 | Colour schemes | 14 individual colour settings | 4 editable colour schemes, per section |
-| Theme file size | 2.9 MB | 98 KB |
+| Theme file size | 2.9 MB | 110 KB |
 
 ## Installing
 
@@ -115,39 +117,42 @@ shopify theme push                                   # upload
 
 ```
 assets/          base.css (design system), theme.js (custom elements)
-blocks/          14 theme blocks — reusable and nestable across sections
-config/          settings_schema.json, settings_data.json (4 colour schemes, 2 presets)
+blocks/          15 theme blocks — reusable and nestable across sections
+config/          settings_schema.json, settings_data.json (3 styles, 4 colour schemes each)
 layout/          theme.liquid, password.liquid
-locales/         en.default.json (213 storefront strings)
-                 en.default.schema.json (386 theme-editor strings)
-sections/        36 sections + 2 section groups (header, footer)
-snippets/        18 shared partials (product card, price, cart, facets, schema…)
-templates/       19 JSON templates + gift_card.liquid
+locales/         en.default.json (156 storefront strings)
+                 en.default.schema.json (509 theme-editor strings)
+sections/        35 sections + 2 section groups (header, footer)
+snippets/        21 shared partials (product card, price, cart, facets, schema…)
+templates/       13 JSON templates + gift_card.liquid
 ```
 
 ### Theme blocks
 
 `blocks/` holds blocks merchants can place in any section that accepts `@theme`:
 
-`title` `vendor` `price` `variant-picker` `quantity` `buy-buttons` `inventory`
+`title` `vendor` `price` `variant-picker` `size-guide` `quantity` `buy-buttons` `inventory`
 `description` `accordion` `heading` `text` `button` `image` `group`
 
 `group` accepts child blocks, so layouts can be nested without code.
 
 ### JavaScript
 
-One ES module, ~650 lines, all behaviour as custom elements that no-op when their
+One ES module, ~940 lines, all behaviour as custom elements that no-op when their
 element is absent:
 
-`quantity-input` `product-form` `cart-drawer` `cart-page` `variant-picker`
-`product-gallery` `predictive-search` `announcement-rotator` `address-form`
+`quantity-input` `cart-drawer` `cart-page` `product-form` `product-info` `product-gallery`
+`pickup-availability` `recipient-form` `product-recommendations` `predictive-search`
+`announcement-rotator` `carousel-nav` `slide-show` `collection-index` `video-player`
+`facet-filters`
 
 Filtering, cart updates and search results use the Section Rendering API, so Liquid
 stays the single source of truth for markup.
 
 ### Performance notes
 
-- One stylesheet, one module script, zero external requests.
+- One stylesheet and one module script (about 21 KB compressed together). Nothing is loaded
+  from third parties; the only other script is Shopify's own storefront events library.
 - All images use `image_tag` with `srcset`, `sizes`, explicit dimensions and lazy
   loading; the hero and first product image are `eager` + `fetchpriority="high"`.
 - Carousels and the product gallery are CSS scroll-snap — no carousel library.
@@ -164,7 +169,7 @@ render-blocking library stack in front of the first paint.
 ### Accessibility
 
 Skip link, visible focus rings, labelled form inputs, `aria-current` navigation,
-`role="listbox"` search suggestions, 24px+ touch targets, and alt text driven by
+24px+ touch targets, and alt text driven by
 `image.alt` throughout.
 
 ## Upgrading from Fashe 1.x
@@ -184,7 +189,8 @@ on 2.0.1, please open a new issue.
 
 - Only English ships. Both locale files are complete and fully keyed, so adding a
   language is a matter of translating `en.default.json` and `en.default.schema.json`.
-- Not yet rendered against a live store — see CHANGELOG.
+- Not yet run on a live store. It is tested by rendering the theme's own Liquid files with
+  sample products in a local preview, plus `shopify theme check`.
 
 ## Contributing
 

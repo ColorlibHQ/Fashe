@@ -2,34 +2,28 @@
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
       <div class="section-header">
-        <div class="section-header__text">
-          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
-        </div>
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
       </div>
     {%- endif -%}
 
-    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); text-align: {{ section.settings.alignment }};">
+    <ul class="columns columns--{{ section.settings.alignment }}" role="list">
       {%- for block in section.blocks -%}
-        <div data-animate {{ block.shopify_attributes }}>
+        <li class="columns__item" data-animate {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
-            <div class="media media--square" style="width: {{ block.settings.image_width }}px; margin-inline: {% if section.settings.alignment == 'center' %}auto{% else %}0{% endif %}; margin-bottom: 1rem;">
+            <div class="columns__image" style="width: {{ block.settings.image_width }}px;">
               {{ block.settings.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '75, 150, 225, 300', sizes: '150px', alt: block.settings.image.alt }}
             </div>
           {%- endif -%}
           {%- if block.settings.heading != blank -%}
             <h3 class="h5">{{ block.settings.heading | escape }}</h3>
           {%- endif -%}
-          {%- if block.settings.text != blank -%}
-            <div class="rte text-sm">{{ block.settings.text }}</div>
-          {%- endif -%}
+          <div class="rte">{{ block.settings.text }}</div>
           {%- if block.settings.link_label != blank -%}
-            <p style="margin-top: 0.75rem;">
-              <a href="{{ block.settings.link | default: '#' }}" class="button--link text-sm">{{ block.settings.link_label | escape }}</a>
-            </p>
+            <a href="{{ block.settings.link | default: routes.root_url }}" class="text-link">{{ block.settings.link_label | escape }}</a>
           {%- endif -%}
-        </div>
+        </li>
       {%- endfor -%}
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -68,7 +62,7 @@
       "type": "text_alignment",
       "id": "alignment",
       "label": "t:sections.multicolumn.settings.alignment.label",
-      "default": "center"
+      "default": "left"
     },
     {
       "type": "color_scheme",
@@ -127,13 +121,25 @@
       "name": "t:sections.multicolumn.presets.preset__1.name",
       "blocks": [
         {
-          "type": "column"
+          "type": "column",
+          "settings": {
+            "heading": "Free shipping",
+            "text": "<p>On all orders over $100.</p>"
+          }
         },
         {
-          "type": "column"
+          "type": "column",
+          "settings": {
+            "heading": "Easy returns",
+            "text": "<p>Send it back within 30 days.</p>"
+          }
         },
         {
-          "type": "column"
+          "type": "column",
+          "settings": {
+            "heading": "Repairs",
+            "text": "<p>We mend what we make.</p>"
+          }
         }
       ]
     }

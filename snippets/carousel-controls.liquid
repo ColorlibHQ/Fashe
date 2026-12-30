@@ -1,0 +1,9 @@
+{%- comment -%} Arrows for a .carousel inside <carousel-nav>. {%- endcomment -%}
+<div class="carousel-controls" data-carousel-controls hidden>
+  <button type="button" class="icon-button" data-direction="-1" aria-label="{{ 'general.accessibility.previous_slide' | t }}">
+    {% render 'icon', name: 'arrow-left' %}
+  </button>
+  <button type="button" class="icon-button" data-direction="1" aria-label="{{ 'general.accessibility.next_slide' | t }}">
+    {% render 'icon', name: 'arrow-right' %}
+  </button>
+</div>

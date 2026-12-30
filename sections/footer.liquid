@@ -3,36 +3,24 @@
     {%- if section.blocks.size > 0 -%}
       <div class="footer__grid">
         {%- for block in section.blocks -%}
-          <div
-            class="footer__block{% if block.type == 'newsletter' or block.type == 'text' %} footer__block--wide{% endif %}"
-            {{ block.shopify_attributes }}
-          >
+          <div class="footer__block footer__block--{{ block.type }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+
             {%- case block.type -%}
               {%- when 'menu' -%}
-                {%- if block.settings.heading != blank -%}
-                  <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
-                {%- endif -%}
-                {%- if block.settings.menu != blank -%}
-                  <ul class="footer__list" role="list">
-                    {%- for link in block.settings.menu.links -%}
-                      <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                    {%- endfor -%}
-                  </ul>
-                {%- endif -%}
+                <ul class="footer__list" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
 
               {%- when 'text' -%}
-                {%- if block.settings.heading != blank -%}
-                  <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
-                {%- endif -%}
-                <div class="rte text-sm">{{ block.settings.text }}</div>
+                <div class="rte">{{ block.settings.text }}</div>
 
               {%- when 'newsletter' -%}
-                {%- if block.settings.heading != blank -%}
-                  <h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>
-                {%- endif -%}
-                {%- if block.settings.text != blank -%}
-                  <div class="rte text-sm" style="margin-bottom: 1rem;">{{ block.settings.text }}</div>
-                {%- endif -%}
+                <div class="rte">{{ block.settings.text }}</div>
                 {% render 'newsletter-form', id: 'FooterNewsletter' %}
 
               {%- when 'image' -%}
@@ -53,52 +41,53 @@
       </div>
     {%- endif -%}
 
-    <div class="footer__bottom">
-      <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'sections.footer.copyright' | t }}</span>
-        {%- if section.settings.show_policy_links -%}
+    <div class="footer__row">
+      {% render 'localization-form', context: 'footer' %}
+
+      {%- if section.settings.show_social -%}
+        <ul class="social-list" role="list">
+          {%- if settings.social_instagram_link != blank -%}
+            <li><a class="icon-button" href="{{ settings.social_instagram_link }}" aria-label="{{ 'general.social.links.instagram' | t }}">{% render 'icon', name: 'instagram' %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_tiktok_link != blank -%}
+            <li><a class="icon-button" href="{{ settings.social_tiktok_link }}" aria-label="{{ 'general.social.links.tiktok' | t }}">{% render 'icon', name: 'tiktok' %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_facebook_link != blank -%}
+            <li><a class="icon-button" href="{{ settings.social_facebook_link }}" aria-label="{{ 'general.social.links.facebook' | t }}">{% render 'icon', name: 'facebook' %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_pinterest_link != blank -%}
+            <li><a class="icon-button" href="{{ settings.social_pinterest_link }}" aria-label="{{ 'general.social.links.pinterest' | t }}">{% render 'icon', name: 'pinterest' %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <li><a class="icon-button" href="{{ settings.social_youtube_link }}" aria-label="{{ 'general.social.links.youtube' | t }}">{% render 'icon', name: 'youtube' %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_x_link != blank -%}
+            <li><a class="icon-button" href="{{ settings.social_x_link }}" aria-label="{{ 'general.social.links.x' | t }}">{% render 'icon', name: 'x' %}</a></li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__row footer__row--legal">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+
+      {%- if section.settings.show_policy_links -%}
+        <ul class="footer__policies" role="list">
           {%- for policy in shop.policies -%}
             {%- if policy != blank -%}
-              <a href="{{ policy.url }}">{{ policy.title }}</a>
+              <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
             {%- endif -%}
           {%- endfor -%}
-        {%- endif -%}
-      </div>
+        </ul>
+      {%- endif -%}
 
-      <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-        {%- if section.settings.show_social -%}
-          <ul class="social-list" role="list">
-            {%- if settings.social_instagram_link != blank -%}
-              <li><a class="icon-button" href="{{ settings.social_instagram_link }}" aria-label="{{ 'general.social.links.instagram' | t }}">{% render 'icon', name: 'instagram' %}</a></li>
-            {%- endif -%}
-            {%- if settings.social_tiktok_link != blank -%}
-              <li><a class="icon-button" href="{{ settings.social_tiktok_link }}" aria-label="{{ 'general.social.links.tiktok' | t }}">{% render 'icon', name: 'tiktok' %}</a></li>
-            {%- endif -%}
-            {%- if settings.social_facebook_link != blank -%}
-              <li><a class="icon-button" href="{{ settings.social_facebook_link }}" aria-label="{{ 'general.social.links.facebook' | t }}">{% render 'icon', name: 'facebook' %}</a></li>
-            {%- endif -%}
-            {%- if settings.social_pinterest_link != blank -%}
-              <li><a class="icon-button" href="{{ settings.social_pinterest_link }}" aria-label="{{ 'general.social.links.pinterest' | t }}">{% render 'icon', name: 'pinterest' %}</a></li>
-            {%- endif -%}
-            {%- if settings.social_youtube_link != blank -%}
-              <li><a class="icon-button" href="{{ settings.social_youtube_link }}" aria-label="{{ 'general.social.links.youtube' | t }}">{% render 'icon', name: 'youtube' %}</a></li>
-            {%- endif -%}
-            {%- if settings.social_x_link != blank -%}
-              <li><a class="icon-button" href="{{ settings.social_x_link }}" aria-label="{{ 'general.social.links.x' | t }}">{% render 'icon', name: 'x' %}</a></li>
-            {%- endif -%}
-          </ul>
-        {%- endif -%}
-
-        {% render 'localization-form', context: 'footer' %}
-
-        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
-          <ul class="payment-list" role="list" aria-label="{{ 'sections.footer.payment_methods' | t }}">
-            {%- for type in shop.enabled_payment_types -%}
-              <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      </div>
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="payment-list" role="list" aria-label="{{ 'sections.footer.payment_methods' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
   </div>
 </footer>

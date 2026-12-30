@@ -1,7 +1,9 @@
-<div class="product__price" data-product-price {{ block.shopify_attributes }}>
+{%- assign variant = product.selected_or_first_available_variant -%}
+<div class="product__price" data-fragment="price-{{ block.id }}" {{ block.shopify_attributes }}>
   {% render 'price', product: product, use_variant: true, class: 'price--large' %}
+
   {%- if block.settings.show_tax_note -%}
-    <p class="text-xs" style="opacity: 0.6; margin-top: 0.5rem;">
+    <p class="product__tax">
       {%- if cart.taxes_included -%}
         {{ 'products.product.included_taxes' | t }}
         {%- if shop.shipping_policy.body != blank %}
@@ -11,6 +13,14 @@
         {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
       {%- endif -%}
     </p>
+  {%- endif -%}
+
+  {%- if block.settings.show_installments -%}
+    {%- assign installments_form_id = 'ProductInstallments-' | append: product.id -%}
+    {%- form 'product', product, id: installments_form_id, class: 'product__installments' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      {{ form | payment_terms }}
+    {%- endform -%}
   {%- endif -%}
 </div>
 
@@ -22,6 +32,13 @@
       "type": "checkbox",
       "id": "show_tax_note",
       "label": "t:blocks.price.settings.show_tax_note.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_installments",
+      "label": "t:blocks.price.settings.show_installments.label",
+      "info": "t:blocks.price.settings.show_installments.info",
       "default": true
     }
   ],

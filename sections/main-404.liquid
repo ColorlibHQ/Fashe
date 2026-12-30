@@ -1,11 +1,10 @@
 <section class="section color-{{ section.settings.color_scheme }} color-scheme">
-  <div class="page-width" style="text-align: center; padding-block: var(--space-2xl);">
-    <p class="eyebrow">404</p>
-    <h1 class="h1">{{ 'general.404.title' | t }}</h1>
-    <p>{{ 'general.404.subtext' | t }}</p>
-    <p style="margin-top: 1.5rem;">
+  <div class="page-width">
+    <div class="empty">
+      <h1 class="h0">{{ 'general.404.title' | t }}</h1>
+      <p class="narrow">{{ 'general.404.subtext' | t }}</p>
       <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'general.404.link' | t }}</a>
-    </p>
+    </div>
   </div>
 </section>
 

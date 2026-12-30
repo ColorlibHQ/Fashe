@@ -1,0 +1,32 @@
+{%- comment -%}
+  Usage: {% render 'product-media', media: media, ratio: 'portrait', first: true, title: product.title %}
+{%- endcomment -%}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if first
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+-%}
+<div class="media media--{{ ratio }}" data-media-id="{{ media.id }}">
+  {%- case media.media_type -%}
+    {%- when 'image' -%}
+      {{
+        media
+        | image_url: width: 1946
+        | image_tag:
+          loading: loading,
+          fetchpriority: priority,
+          widths: '350, 550, 750, 1100, 1500, 1946',
+          sizes: '(min-width: 990px) 45vw, 100vw',
+          alt: media.alt
+      }}
+    {%- when 'video' -%}
+      {{ media | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '1100x' }}
+    {%- when 'external_video' -%}
+      {{ media | external_video_tag: loading: 'lazy', title: title }}
+    {%- when 'model' -%}
+      {{ media | model_viewer_tag }}
+  {%- endcase -%}
+</div>

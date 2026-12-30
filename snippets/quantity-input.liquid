@@ -1,5 +1,6 @@
 {%- comment -%}
-  Usage: {% render 'quantity-input', id: 'Quantity-1', name: 'quantity', value: 1, title: product.title, min: 1 %}
+  Usage: {% render 'quantity-input', id: 'Quantity-1', value: 1, title: product.title, min: 1, max: 10, step: 1 %}
+  Optional: name, form_id (for an input outside its form), data_index and data_key (cart lines).
 {%- endcomment -%}
 <quantity-input class="quantity">
   <button type="button" class="quantity__button" name="minus" aria-label="{{ 'products.product.decrease_quantity' | t: title: title | escape }}">
@@ -16,7 +17,9 @@
     step="{{ step | default: 1 }}"
     inputmode="numeric"
     aria-label="{{ 'products.product.quantity' | t }}"
+    {% if form_id %}form="{{ form_id }}"{% endif %}
     {% if data_index %}data-index="{{ data_index }}"{% endif %}
+    {% if data_key %}data-key="{{ data_key }}"{% endif %}
   >
   <button type="button" class="quantity__button" name="plus" aria-label="{{ 'products.product.increase_quantity' | t: title: title | escape }}">
     {% render 'icon', name: 'plus' %}

@@ -1,0 +1,130 @@
+<section class="section color-{{ section.settings.color_scheme }} color-scheme">
+  <collection-index class="collection-index page-width">
+    <div class="collection-index__body">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="collection-index__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      <ul class="collection-index__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign collection = block.settings.collection
+            assign image = block.settings.image | default: collection.featured_image
+            assign title = block.settings.title | default: collection.title
+            if title == blank
+              assign title = 'onboarding.collection_title' | t
+            endif
+          -%}
+          <li>
+            <a
+              href="{{ collection.url | default: routes.collections_url }}"
+              class="collection-index__link{% if forloop.first %} is-active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="collection-index__name">{{ title | escape }}</span>
+              {%- if section.settings.show_count and collection != blank -%}
+                <span class="collection-index__count">
+                  <span aria-hidden="true">{{ collection.products_count }}</span>
+                  <span class="visually-hidden">{{ 'general.filters.product_count' | t: count: collection.products_count }}</span>
+                </span>
+              {%- endif -%}
+              <span class="collection-index__thumb media media--portrait">
+                {%- if image != blank -%}
+                  {{ image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '100, 200, 300', sizes: '4.5rem', alt: '' }}
+                {%- else -%}
+                  {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="collection-index__media" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        {%- assign image = block.settings.image | default: block.settings.collection.featured_image -%}
+        <div class="collection-index__image{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}">
+          {%- if image != blank -%}
+            {{ image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200, 1500', sizes: '(min-width: 990px) 45vw, 1px', alt: '' }}
+          {%- else -%}
+            {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </collection-index>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.collection-index.name",
+  "tag": "div",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection-index.settings.heading.label",
+      "default": "Shop by category"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.collection-index.settings.show_count.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collection-index.settings.color_scheme.label",
+      "default": "scheme_1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:sections.collection-index.blocks.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-index.blocks.collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.collection-index.blocks.collection.settings.title.label",
+          "info": "t:sections.collection-index.blocks.collection.settings.title.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection-index.blocks.collection.settings.image.label",
+          "info": "t:sections.collection-index.blocks.collection.settings.image.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection-index.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

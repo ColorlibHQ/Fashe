@@ -3,7 +3,7 @@
     {%- if localization.available_countries.size > 1 -%}
       {%- assign country_form_id = 'CountryForm-' | append: context -%}
       {%- form 'localization', class: 'localization__form', id: country_form_id -%}
-        <label class="visually-hidden" for="CountrySelect-{{ context }}">{{ 'general.filters.filter_by_label' | t }}</label>
+        <label class="visually-hidden" for="CountrySelect-{{ context }}">{{ 'general.localization.country' | t }}</label>
         <select id="CountrySelect-{{ context }}" name="country_code" data-auto-submit>
           {%- for country in localization.available_countries -%}
             <option
@@ -21,7 +21,7 @@
     {%- if shop.published_locales.size > 1 -%}
       {%- assign locale_form_id = 'LocaleForm-' | append: context -%}
       {%- form 'localization', class: 'localization__form', id: locale_form_id -%}
-        <label class="visually-hidden" for="LocaleSelect-{{ context }}">{{ 'general.filters.filter_by_label' | t }}</label>
+        <label class="visually-hidden" for="LocaleSelect-{{ context }}">{{ 'general.localization.language' | t }}</label>
         <select id="LocaleSelect-{{ context }}" name="locale_code" data-auto-submit>
           {%- for locale in shop.published_locales -%}
             <option value="{{ locale.iso_code }}" {% if locale.iso_code == request.locale.iso_code %}selected{% endif %}>

@@ -10,7 +10,7 @@
   </div>
 
   {%- if article.image and section.settings.show_image -%}
-    <div class="page-width" style="margin-bottom: var(--space-xl);">
+    <div class="page-width article__image">
       <div class="media media--wide">
         {{
           article.image
@@ -24,21 +24,21 @@
   <div class="page-width page-width--reading">
     <div class="rte article__body">{{ article.content }}</div>
 
+    <footer class="article__footer">
     {%- if article.tags.size > 0 -%}
-      <p class="text-sm" style="margin-top: var(--space-lg);">
-        {{ 'sections.blog.posted_in' | t }}
+      <p class="text-sm">
+        {{ 'sections.blog.posted_in' | t }}{{ ' ' }}
         {%- for tag in article.tags -%}
           <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
         {%- endfor -%}
       </p>
     {%- endif -%}
 
-    <p style="margin-top: var(--space-lg);">
-      <a href="{{ blog.url }}" class="button--link">{{ 'sections.article.back_to_blog' | t: title: blog.title }}</a>
-    </p>
+    <a href="{{ blog.url }}" class="text-link">{{ 'sections.article.back_to_blog' | t: title: blog.title }}</a>
+    </footer>
 
     {%- if blog.comments_enabled? -%}
-      <section style="margin-top: var(--space-2xl);">
+      <section class="article__comments">
         <h2 class="h3">{{ 'sections.article.comments' | t: count: article.comments_count }}</h2>
 
         {%- if article.comments_count > 0 -%}
@@ -55,8 +55,8 @@
           {%- endpaginate -%}
         {%- endif -%}
 
-        {%- form 'new_comment', article -%}
-          <h3 class="h4" style="margin-top: var(--space-lg);">{{ 'sections.article.title' | t }}</h3>
+        {%- form 'new_comment', article, class: 'comment-form' -%}
+          <h3 class="h4">{{ 'sections.article.title' | t }}</h3>
 
           {%- if form.errors -%}
             <div class="form__message form__message--error">
@@ -72,7 +72,7 @@
             </p>
           {%- endif -%}
 
-          <div class="customer__grid customer__grid--two" style="margin-bottom: 1rem;">
+          <div class="field-grid">
             <div class="field">
               <label class="field__label" for="CommentAuthor">{{ 'sections.article.name' | t }}</label>
               <input type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
@@ -89,10 +89,10 @@
           </div>
 
           {%- if blog.moderated? -%}
-            <p class="text-xs" style="opacity: 0.6; margin-top: 0.5rem;">{{ 'sections.article.moderated' | t }}</p>
+            <p class="field__hint">{{ 'sections.article.moderated' | t }}</p>
           {%- endif -%}
 
-          <button type="submit" class="button" style="margin-top: 1rem;">{{ 'sections.article.post' | t }}</button>
+          <button type="submit" class="button">{{ 'sections.article.post' | t }}</button>
         {%- endform -%}
       </section>
     {%- endif -%}

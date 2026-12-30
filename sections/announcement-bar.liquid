@@ -1,34 +1,20 @@
 {%- if section.blocks.size > 0 -%}
-  <div class="announcement color-{{ section.settings.color_scheme }} color-scheme">
-    <div class="page-width" style="padding-block: 0.6rem; text-align: center;">
-      {%- if section.blocks.size == 1 -%}
-        {%- assign block = section.blocks.first -%}
-        <p class="text-xs" style="margin: 0; letter-spacing: 0.06em;" {{ block.shopify_attributes }}>
+  <div
+    class="announcement color-{{ section.settings.color_scheme }} color-scheme"
+    role="region"
+    aria-label="{{ 'sections.header.announcement' | t }}"
+  >
+    <announcement-rotator class="page-width" data-interval="{{ section.settings.interval }}">
+      {%- for block in section.blocks -%}
+        <p {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
           {%- if block.settings.link != blank -%}
             <a href="{{ block.settings.link }}">{{ block.settings.text }}</a>
           {%- else -%}
             {{ block.settings.text }}
           {%- endif -%}
         </p>
-      {%- else -%}
-        <announcement-rotator data-interval="{{ section.settings.interval }}">
-          {%- for block in section.blocks -%}
-            <p
-              class="text-xs"
-              style="margin: 0; letter-spacing: 0.06em;"
-              {% unless forloop.first %}hidden{% endunless %}
-              {{ block.shopify_attributes }}
-            >
-              {%- if block.settings.link != blank -%}
-                <a href="{{ block.settings.link }}">{{ block.settings.text }}</a>
-              {%- else -%}
-                {{ block.settings.text }}
-              {%- endif -%}
-            </p>
-          {%- endfor -%}
-        </announcement-rotator>
-      {%- endif -%}
-    </div>
+      {%- endfor -%}
+    </announcement-rotator>
   </div>
 {%- endif -%}
 

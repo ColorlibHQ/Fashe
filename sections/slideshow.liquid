@@ -1,0 +1,274 @@
+{%- liquid
+  assign slides = section.blocks.size
+  assign autoplay = false
+  if section.settings.autoplay and slides > 1
+    assign autoplay = true
+  endif
+-%}
+
+<slide-show
+  class="slides slides--{{ section.settings.height }} color-{{ section.settings.color_scheme }}"
+  data-autoplay="{{ autoplay }}"
+  data-interval="{{ section.settings.interval }}"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ section.settings.label | escape }}"
+>
+  <div class="slideshow">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign image = block.settings.image
+        assign mobile_image = block.settings.image_mobile | default: image
+        assign loading = 'lazy'
+        assign priority = 'auto'
+        if forloop.first and section.index == 1
+          assign loading = 'eager'
+          assign priority = 'high'
+        endif
+      -%}
+      <div
+        class="slide slide--{{ block.settings.position }} slide--{{ block.settings.text_color }}"
+        style="--overlay: {{ block.settings.overlay | divided_by: 100.0 }};"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="{{ 'general.accessibility.slide_of' | t: current: forloop.index, total: slides }}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="slide__media">
+          {%- if image != blank -%}
+            <picture>
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ mobile_image | image_url: width: 500 }} 500w, {{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w"
+                sizes="100vw"
+              >
+              {{
+                image
+                | image_url: width: 3000
+                | image_tag:
+                  loading: loading,
+                  fetchpriority: priority,
+                  widths: '1100, 1500, 2000, 2400, 3000',
+                  sizes: '100vw',
+                  alt: image.alt
+              }}
+            </picture>
+          {%- else -%}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+
+        <div class="slide__content page-width">
+          {%- if block.settings.heading != blank -%}
+            <h2 class="h0">{{ block.settings.heading | escape | newline_to_br }}</h2>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="slide__text rte">{{ block.settings.text }}</div>
+          {%- endif -%}
+          {%- if block.settings.button_label != blank or block.settings.button_label_2 != blank -%}
+            <div class="button-group">
+              {%- if block.settings.button_label != blank -%}
+                <a href="{{ block.settings.button_link | default: routes.all_products_collection_url }}" class="button">{{ block.settings.button_label | escape }}</a>
+              {%- endif -%}
+              {%- if block.settings.button_label_2 != blank -%}
+                <a href="{{ block.settings.button_link_2 | default: routes.collections_url }}" class="button button--outline">{{ block.settings.button_label_2 | escape }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if slides > 1 -%}
+    <div class="slides__controls slide--{{ section.blocks.first.settings.text_color }}">
+      {%- if autoplay -%}
+        <button type="button" class="icon-button" data-slide-play aria-label="{{ 'general.accessibility.pause_slideshow' | t }}">
+          {% render 'icon', name: 'pause' %}{% render 'icon', name: 'play' %}
+        </button>
+      {%- endif -%}
+      <button type="button" class="icon-button" data-direction="-1" aria-label="{{ 'general.accessibility.previous_slide' | t }}">
+        {% render 'icon', name: 'arrow-left' %}
+      </button>
+      <span class="slides__count" aria-hidden="true"><span data-slide-current>1</span> / {{ slides }}</span>
+      <button type="button" class="icon-button" data-direction="1" aria-label="{{ 'general.accessibility.next_slide' | t }}">
+        {% render 'icon', name: 'arrow-right' %}
+      </button>
+    </div>
+  {%- endif -%}
+</slide-show>
+
+{% schema %}
+{
+  "name": "t:sections.slideshow.name",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.slideshow.settings.label.label",
+      "default": "Featured collections"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.slideshow.settings.height.label",
+      "default": "large",
+      "options": [
+        {
+          "value": "medium",
+          "label": "t:sections.slideshow.settings.height.options__1.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.slideshow.settings.height.options__2.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.slideshow.settings.height.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.slideshow.settings.autoplay.label",
+      "info": "t:sections.slideshow.settings.autoplay.info",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "t:sections.slideshow.settings.interval.label",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.slideshow.settings.color_scheme.label",
+      "info": "t:sections.slideshow.settings.color_scheme.info",
+      "default": "scheme_3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "t:sections.slideshow.blocks.slide.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.slideshow.blocks.slide.settings.image.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "t:sections.slideshow.blocks.slide.settings.image_mobile.label",
+          "info": "t:sections.slideshow.blocks.slide.settings.image_mobile.info"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "t:sections.slideshow.blocks.slide.settings.heading.label",
+          "default": "New season, fewer pieces"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.slideshow.blocks.slide.settings.text.label",
+          "default": "<p>Clothes to wear often and keep for years.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_label.label",
+          "default": "Shop new arrivals"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_link.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_label_2.label"
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "t:sections.slideshow.blocks.slide.settings.button_link_2.label"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "t:sections.slideshow.blocks.slide.settings.position.label",
+          "default": "bottom-left",
+          "options": [
+            {
+              "value": "bottom-left",
+              "label": "t:sections.slideshow.blocks.slide.settings.position.options__1.label"
+            },
+            {
+              "value": "bottom-center",
+              "label": "t:sections.slideshow.blocks.slide.settings.position.options__2.label"
+            },
+            {
+              "value": "middle-left",
+              "label": "t:sections.slideshow.blocks.slide.settings.position.options__3.label"
+            },
+            {
+              "value": "middle-center",
+              "label": "t:sections.slideshow.blocks.slide.settings.position.options__4.label"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_color",
+          "label": "t:sections.slideshow.blocks.slide.settings.text_color.label",
+          "default": "light",
+          "options": [
+            {
+              "value": "light",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_color.options__1.label"
+            },
+            {
+              "value": "dark",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_color.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "overlay",
+          "label": "t:sections.slideshow.blocks.slide.settings.overlay.label",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "default": 30
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.slideshow.presets.preset__1.name",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

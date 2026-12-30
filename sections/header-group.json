@@ -12,7 +12,9 @@
           }
         }
       },
-      "block_order": ["announcement-1"],
+      "block_order": [
+        "announcement-1"
+      ],
       "settings": {
         "color_scheme": "scheme_3",
         "interval": 5
@@ -22,14 +24,19 @@
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "layout": "left",
+        "layout": "center",
         "sticky": true,
         "show_search": true,
         "show_account": true,
         "show_bottom_border": true,
-        "color_scheme": "scheme_1"
+        "color_scheme": "scheme_1",
+        "transparent_home": true,
+        "mega_menu_images": true
       }
     }
   },
-  "order": ["announcement-bar", "header"]
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
 }

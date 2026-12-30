@@ -3,7 +3,7 @@
     "main": { "type": "main-page", "settings": { "color_scheme": "scheme_1" } },
     "contact": {
       "type": "contact-form",
-      "settings": { "heading": "Contact us", "color_scheme": "scheme_1" }
+      "settings": { "heading": "", "color_scheme": "scheme_1" }
     }
   },
   "order": ["main", "contact"]

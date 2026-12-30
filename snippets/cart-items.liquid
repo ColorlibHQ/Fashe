@@ -7,6 +7,10 @@
     {%- liquid
       assign qty_id = 'Quantity-' | append: context | append: '-' | append: forloop.index
       assign qty_name = 'updates[' | append: item.key | append: ']'
+      assign line_min = item.variant.quantity_rule.min
+      if line_min == 1
+        assign line_min = 0
+      endif
     -%}
     <div class="cart-item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
       <a href="{{ item.url }}" class="media media--portrait" tabindex="-1" aria-hidden="true">
@@ -26,7 +30,7 @@
           <div class="cart-item__options">
             {%- if item.product.has_only_default_variant == false -%}
               {%- for option in item.options_with_values -%}
-                <span>{{ option.name }}: {{ option.value }}</span>{% unless forloop.last %} &middot; {% endunless %}
+                <span>{{ option.name }}: {{ option.value }}</span>
               {%- endfor -%}
             {%- endif -%}
             {%- for property in item.properties -%}
@@ -63,13 +67,17 @@
             name: qty_name,
             value: item.quantity,
             title: item.product.title,
-            min: 0,
-            data_index: forloop.index
+            min: line_min,
+            max: item.variant.quantity_rule.max,
+            step: item.variant.quantity_rule.increment,
+            data_index: forloop.index,
+            data_key: item.key
           %}
           <a
             href="{{ item.url_to_remove }}"
             class="button--link text-xs"
             data-remove-line="{{ forloop.index }}"
+            data-key="{{ item.key }}"
             aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
           >
             {{ 'sections.cart.remove' | t }}

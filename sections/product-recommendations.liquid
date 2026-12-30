@@ -6,20 +6,16 @@
 <product-recommendations data-url="{{ recommendations_url }}">
   {%- if recommendations.performed and recommendations.products_count > 0 -%}
     <section class="section color-{{ section.settings.color_scheme }} color-scheme">
-      <div class="page-width">
-        <div class="section-header">
-          <div class="section-header__text">
-            <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
-          </div>
-        </div>
+      <div class="section-header page-width">
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      </div>
 
-        <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: 2;">
-          {%- for recommendation in recommendations.products -%}
-            <div data-animate>
-              {% render 'product-card', product: recommendation, sizes: '(min-width: 990px) 25vw, 50vw' %}
-            </div>
-          {%- endfor -%}
-        </div>
+      <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: 2;">
+        {%- for recommendation in recommendations.products -%}
+          <div data-animate>
+            {% render 'product-card', product: recommendation, sizes: '(min-width: 990px) 25vw, 50vw' %}
+          </div>
+        {%- endfor -%}
       </div>
     </section>
   {%- endif -%}

@@ -6,7 +6,6 @@
 >
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_schemes.scheme_1.settings.background }}">
     <link rel="canonical" href="{{ canonical_url }}">
@@ -45,14 +44,37 @@
           predictiveSearch: {{ routes.predictive_search_url | json }}
         },
         cartType: {{ settings.cart_type | json }},
+        currency: {{ cart.currency.iso_code | json }},
+        template: {{ request.page_type | json }},
         strings: {
           addToCart: {{ 'products.product.add_to_cart' | t | json }},
           soldOut: {{ 'products.product.sold_out' | t | json }},
           unavailable: {{ 'products.product.unavailable' | t | json }},
-          error: {{ 'templates.contact.form.error_heading' | t | json }}
-        },
-        moneyFormat: {{ shop.money_format | json }}
+          error: {{ 'general.error' | t | json }},
+          playSlideshow: {{ 'general.accessibility.play_slideshow' | t | json }},
+          pauseSlideshow: {{ 'general.accessibility.pause_slideshow' | t | json }}
+        }
       };
+
+      // Lets apps and shopping agents change or open the cart without a page reload.
+      document.addEventListener('DOMContentLoaded', () => {
+        const actions = window.Shopify?.actions;
+        actions?.updateCart?.configure({
+          eventTarget: () => document.querySelector('cart-page, cart-drawer'),
+          async handler(defaultHandler) {
+            const result = await defaultHandler();
+            await window.Fashe.refreshCart?.();
+            return result;
+          }
+        });
+        actions?.openCart?.configure({
+          async handler() {
+            const drawer = document.querySelector('cart-drawer');
+            if (drawer?.open) drawer.open();
+            else window.location.href = window.Fashe.routes.cart;
+          }
+        });
+      });
     </script>
 
     <script src="{{ 'theme.js' | asset_url }}" type="module"></script>

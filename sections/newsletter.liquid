@@ -1,12 +1,10 @@
 <section class="section color-{{ section.settings.color_scheme }} color-scheme">
-  <div class="page-width" style="max-width: 40rem; text-align: center;" data-animate>
+  <div class="newsletter page-width" data-animate>
     {%- if section.settings.heading != blank -%}
       <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
-    {%- if section.settings.text != blank -%}
-      <div class="rte">{{ section.settings.text }}</div>
-    {%- endif -%}
-    <div style="margin-top: 1.5rem;">
+    <div class="newsletter__form">
+      {{ section.settings.text }}
       {%- assign newsletter_id = 'Newsletter-' | append: section.id -%}
       {% render 'newsletter-form', id: newsletter_id %}
     </div>

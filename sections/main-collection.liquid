@@ -1,45 +1,41 @@
 {%- paginate collection.products by section.settings.products_per_page -%}
-  <section class="section color-{{ section.settings.color_scheme }} color-scheme">
-    <div class="page-width">
-      <div class="section-header">
-        <div class="section-header__text">
-          <h1 class="h1">{{ collection.title | escape }}</h1>
-          {%- if collection.description != blank and section.settings.show_description -%}
-            <div class="rte">{{ collection.description }}</div>
-          {%- endif -%}
-        </div>
-      </div>
+  <section class="section section--listing color-{{ section.settings.color_scheme }} color-scheme">
+    <s-view-event view-event-trigger="connect" view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"></s-view-event>
 
-      {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-        {% render 'facets', results: collection %}
+    <header class="listing-header page-width">
+      <h1>{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank and section.settings.show_description -%}
+        <div class="listing-header__text rte">{{ collection.description }}</div>
       {%- endif -%}
+    </header>
 
-      <div id="ProductGrid">
-        {%- if collection.products.size > 0 -%}
-          <div
-            class="grid grid--products"
-            style="--columns: {{ section.settings.columns_desktop }}; --columns-mobile: {{ section.settings.columns_mobile }};"
-          >
-            {%- for product in collection.products -%}
-              <div data-animate>
-                {% render 'product-card',
-                  product: product,
-                  sizes: '(min-width: 990px) calc(100vw / 4), (min-width: 750px) 33vw, 50vw'
-                %}
-              </div>
-            {%- endfor -%}
-          </div>
+    {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+      {% render 'facets', results: collection, filtering: section.settings.enable_filtering, sorting: section.settings.enable_sorting %}
+    {%- endif -%}
 
-          {% render 'pagination', paginate: paginate %}
-        {%- else -%}
-          <div class="cart-empty">
-            <p class="h3">{{ 'sections.collection.empty' | t }}</p>
-            <a href="{{ routes.all_products_collection_url }}" class="button button--outline">
-              {{ 'sections.collection.browse_all' | t }}
-            </a>
-          </div>
-        {%- endif -%}
-      </div>
+    <div id="ProductGrid">
+      <h2 class="visually-hidden">{{ 'general.search.products' | t }}</h2>
+      {%- if collection.products.size > 0 -%}
+        <div
+          class="grid grid--products"
+          style="--columns: {{ section.settings.columns_desktop }}; --columns-mobile: {{ section.settings.columns_mobile }};"
+        >
+          {%- for product in collection.products -%}
+            <div data-animate>
+              {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw' %}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty page-width">
+          <p class="h3">{{ 'sections.collection.empty' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="button button--outline">
+            {{ 'sections.collection.browse_all' | t }}
+          </a>
+        </div>
+      {%- endif -%}
     </div>
   </section>
 {%- endpaginate -%}

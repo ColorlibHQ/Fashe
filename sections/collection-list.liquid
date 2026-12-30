@@ -2,34 +2,34 @@
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
       <div class="section-header">
-        <div class="section-header__text">
-          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
-        </div>
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
       </div>
     {%- endif -%}
 
-    <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};">
+    <div class="grid grid--columns" style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};">
       {%- for block in section.blocks -%}
-        {%- assign collection = block.settings.collection -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign image = block.settings.image | default: collection.featured_image
+          assign title = block.settings.heading | default: collection.title
+          if title == blank
+            assign title = 'onboarding.collection_title' | t
+          endif
+        -%}
         <a
-          href="{{ collection.url | default: '#' }}"
-          class="collection-card{% if section.settings.title_position == 'below' %} collection-card--overlay{% endif %}"
+          href="{{ collection.url | default: routes.collections_url }}"
+          class="collection-card collection-card--{{ section.settings.title_position }}"
           data-animate
           {{ block.shopify_attributes }}
         >
-          <div class="media media--{{ section.settings.image_ratio }}">
-            {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 500, 750, 1000, 1200', sizes: '(min-width: 750px) 33vw, 50vw', alt: block.settings.image.alt }}
-            {%- elsif collection.featured_image -%}
-              {{ collection.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 500, 750, 1000, 1200', sizes: '(min-width: 750px) 33vw, 50vw', alt: collection.title }}
+          <span class="media media--{{ section.settings.image_ratio }}">
+            {%- if image != blank -%}
+              {{ image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 500, 750, 1000, 1200', sizes: '(min-width: 750px) 33vw, 50vw', alt: '' }}
             {%- else -%}
-              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}
-          </div>
-          <div class="collection-card__content">
-            <span>{{ block.settings.heading | default: collection.title | default: 'Collection' | escape }}</span>
-            {% render 'icon', name: 'arrow-right' %}
-          </div>
+          </span>
+          <span class="collection-card__content">{{ title | escape }}</span>
         </a>
       {%- endfor -%}
     </div>

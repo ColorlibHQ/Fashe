@@ -16,7 +16,8 @@
         "price": {
           "type": "price",
           "settings": {
-            "show_tax_note": true
+            "show_tax_note": true,
+            "show_installments": true
           }
         },
         "variant-picker": {
@@ -32,7 +33,9 @@
         "buy-buttons": {
           "type": "buy-buttons",
           "settings": {
-            "show_dynamic_checkout": true
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_pickup_availability": true
           }
         },
         "inventory": {
@@ -51,21 +54,36 @@
             "heading": "Shipping and returns",
             "content": "<p>Free standard shipping on orders over $100. Returns accepted within 30 days.</p>"
           }
+        },
+        "size-guide": {
+          "type": "size-guide",
+          "settings": {
+            "label": "Size guide"
+          }
+        },
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Fabric and care",
+            "content": "<p>Wash cool, inside out, and dry flat. Press on low through a cloth.</p>"
+          }
         }
       },
       "block_order": [
         "vendor",
         "title",
         "price",
+        "description",
         "variant-picker",
+        "size-guide",
         "quantity",
         "buy-buttons",
         "inventory",
-        "description",
-        "shipping"
+        "shipping",
+        "care"
       ],
       "settings": {
-        "media_layout": "stacked",
+        "media_layout": "grid",
         "media_ratio": "portrait",
         "sticky_info": true,
         "color_scheme": "scheme_1"
@@ -74,8 +92,8 @@
     "related": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h3",
+        "heading": "Goes well with",
+        "heading_size": "h2",
         "products_to_show": 4,
         "columns": 4,
         "color_scheme": "scheme_1"
