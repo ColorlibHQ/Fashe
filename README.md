@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://preview.colorlib.com/theme/fashe/"><strong>Live preview</strong></a> ·
+  <a href="https://preview.colorlib.com/theme/fashe-shopify/"><strong>Live preview</strong></a> ·
   <a href="https://downloads.colorlib.com/theme/fashe-shopify-theme.zip"><strong>Download the theme</strong></a> ·
   <a href="https://colorlib.com/wp/themes/fashe-free-shopify-ecommerce-theme/"><strong>Theme page &amp; FAQ</strong></a>
 </p>
@@ -25,31 +25,34 @@
 
 ## Preview
 
-**[preview.colorlib.com/theme/fashe](https://preview.colorlib.com/theme/fashe/)**
+**[preview.colorlib.com/theme/fashe-shopify](https://preview.colorlib.com/theme/fashe-shopify/)**
 
-The preview is a static build of the same design rather than a live storefront —
-`assets/base.css` here and the stylesheet behind the preview are the same file, so what
-you see is what the theme renders. Cart, filtering, sorting and predictive search are all
-demonstrated there; on a real store they run against Shopify's own APIs.
+The demo runs this repository's own Liquid, CSS and JavaScript in your browser, with a sample
+shop standing in for Shopify. The cart, filters, sorting, search, gift cards and all three
+styles work. Checkout, payments and customer accounts belong to Shopify, so the demo stops there.
 
 | | |
 |---|---|
 | <img src=".github/screenshots/collection-page.jpg" width="420" alt="Collection page with category, colour, size and price filters"> | <img src=".github/screenshots/product-page.jpg" width="420" alt="Product page with colour swatches, size picker and collapsible rows"> |
 | **Collection page** — filter by category, colour, price and size | **Product page** — built from movable theme blocks |
-| <img src=".github/screenshots/cart-drawer.jpg" width="420" alt="Ajax cart drawer sliding in over the storefront"> | <img src=".github/screenshots/blog-page.jpg" width="420" alt="Blog listing page"> |
-| **Cart drawer** — ajax, no page reload | **Blog** — with an about page |
+| <img src=".github/screenshots/cart-drawer.jpg" width="420" alt="Ajax cart drawer sliding in over the storefront"> | <img src=".github/screenshots/blog-page.jpg" width="420" alt="Blog article with a wide photo under the title"> |
+| **Cart drawer** — ajax, no page reload | **Blog** — articles with a wide header photo |
+| <img src=".github/screenshots/style-soft.jpg" width="420" alt="Collection page in the Fashe Soft style, with rounded cards on lilac"> | <img src=".github/screenshots/style-night.jpg" width="420" alt="Product page in the Fashe Night style, near-black with lime prices"> |
+| **Fashe Soft** — rounded corners, lilac and plum | **Fashe Night** — near-black and lime |
 
 <p align="center">
-  <img src=".github/screenshots/mobile-view.jpg" width="270" alt="Fashe Shopify theme on a mobile phone: drawer navigation and a full-bleed hero">
+  <img src=".github/screenshots/mobile-view.jpg" width="270" alt="Fashe Shopify theme on a mobile phone: full-screen photo with the menu, search and cart above it">
   <br><b>Mobile</b> — drawer navigation, scroll-snap carousels, thumb-sized tap targets
 </p>
 
 <details>
-<summary>The whole homepage, and the about page</summary>
+<summary>The whole homepage</summary>
 <br>
 <img src=".github/screenshots/homepage-full.jpg" width="720" alt="Full-length screenshot of the Fashe Shopify theme homepage">
-<img src=".github/screenshots/about-page.jpg" width="720" alt="About page">
 </details>
+
+Photos in the demo and screenshots come from [Unsplash](https://unsplash.com/) and are
+[credited here](https://preview.colorlib.com/theme/fashe-shopify/pages/credits). They are not part of the theme.
 
 ## What you get
 
@@ -172,18 +175,21 @@ Skip link, visible focus rings, labelled form inputs, `aria-current` navigation,
 24px+ touch targets, and alt text driven by
 `image.alt` throughout.
 
-## Upgrading from Fashe 1.x
+## Upgrading
 
-Treat 2.0 as a new theme, not an update. Upload it alongside your current live theme, set
-it up in the editor, preview it, and publish when it looks right. There is no automatic
-migration of 1.x settings — the two versions have completely different section and block
-structures, which is exactly why 2.0 can be edited on every template instead of only the
-homepage.
+Add 2.1 as a new theme next to the one your store uses now. Set your logo, menus, colours and
+content in the editor, check it in the preview, then publish it.
+
+**From 2.0:** the layouts are new, and the old login, register and order pages are gone because
+Shopify has deprecated them. Customers sign in through Shopify's own customer accounts instead.
+
+**From 1.x:** settings cannot be carried over. The two versions have different section and block
+structures, which is why every template can now be edited instead of only the homepage.
 
 The v1 issue backlog was reviewed and closed against this rewrite in September 2026: the
 cart, the colour settings, the Instagram feed, the currency converter and the deprecated
 `{% include %}` calls that those reports were about no longer exist. If you hit any of it
-on 2.0.1, please open a new issue.
+on 2.1, please open a new issue.
 
 ## Known gaps
 

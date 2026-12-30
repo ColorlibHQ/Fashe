@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 — unreleased
+## 2.1.0 — 2026-12-30
 
 ### Read before updating
 - **Customer accounts.** Shopify has deprecated legacy customer accounts, so this version no
