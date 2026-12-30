@@ -12,7 +12,7 @@
 -%}
 
 <div
-  class="banner color-{{ section.settings.color_scheme }}"
+  class="banner color-{{ section.settings.color_scheme }}{% if section.settings.parallax %} parallax{% endif %}"
   style="
     --banner-height: {{ section.settings.height }}vh;
     --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
@@ -82,6 +82,13 @@
       "unit": "vh",
       "label": "t:sections.hero.settings.height.label",
       "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "parallax",
+      "label": "t:sections.hero.settings.parallax.label",
+      "info": "t:sections.hero.settings.parallax.info",
+      "default": false
     },
     {
       "type": "range",

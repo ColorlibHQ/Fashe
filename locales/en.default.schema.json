@@ -71,6 +71,10 @@
         "color_scheme": {
           "label": "Colour scheme",
           "info": "Sets the button colours."
+        },
+        "parallax": {
+          "label": "Parallax: photo moves slower than the page",
+          "info": "Stays still for visitors who ask their device for less motion."
         }
       },
       "blocks": {
@@ -626,6 +630,10 @@
         },
         "color_scheme": {
           "label": "Colour scheme"
+        },
+        "parallax": {
+          "label": "Parallax: photo moves slower than the page",
+          "info": "Stays still for visitors who ask their device for less motion."
         }
       },
       "presets": {
@@ -920,6 +928,10 @@
         "color_scheme": {
           "label": "Colour scheme",
           "info": "Used for the text over the image, and for the box when enabled."
+        },
+        "parallax": {
+          "label": "Parallax: photo moves slower than the page",
+          "info": "Stays still for visitors who ask their device for less motion."
         }
       },
       "presets": {

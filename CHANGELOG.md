@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0 — 2026-12-30
+
+### Added
+- Parallax switch for the slideshow, the hero and image with text: the photo moves slower than
+  the page. It is plain CSS, so it adds no script, and it stays still for visitors who ask their
+  device for less motion. Browsers without scroll-driven animations show an ordinary photo.
+
+### Fixed
+- Keyboard users can scroll the row of product photos on phones.
+
 ## 2.1.0 — 2026-12-30
 
 ### Read before updating

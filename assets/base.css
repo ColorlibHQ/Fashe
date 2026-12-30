@@ -1402,6 +1402,26 @@ product-info > :has(> .accordion):has(+ :has(> .accordion)) > .accordion { borde
 
 /* Motion ----------------------------------------------------------------- */
 
+/* Parallax: the photo is a little taller than its frame and slides through it while the
+   frame crosses the screen. No script; browsers without scroll timelines show a still photo. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax { view-timeline: --parallax block; }
+    .parallax :is(.slide__media, .banner__media) { overflow: hidden; }
+
+    .parallax :is(.slide__media, .banner__media) > :is(img, picture, video, svg),
+    .parallax.media > :is(img, svg) {
+      position: absolute;
+      inset: -12% 0;
+      height: 124%;
+      animation: parallax linear both;
+      animation-timeline: --parallax;
+    }
+  }
+}
+
+@keyframes parallax { from { transform: translateY(-9.5%); } to { transform: translateY(9.5%); } }
+
 @media (prefers-reduced-motion: no-preference) {
   .slideshow, .carousel, .product__media-scroller { scroll-behavior: smooth; }
 

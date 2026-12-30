@@ -35,6 +35,7 @@
         "label": "Featured collections",
         "height": "full",
         "autoplay": false,
+        "parallax": true,
         "interval": 6,
         "color_scheme": "scheme_3"
       }

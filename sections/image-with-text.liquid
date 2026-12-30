@@ -1,6 +1,6 @@
 <section class="{% if section.settings.width == 'page' %}section {% endif %}color-{{ section.settings.color_scheme }} color-scheme">
   <div class="split split--{{ section.settings.width }} split--image-{{ section.settings.image_position }}{% if section.settings.width == 'page' %} page-width{% endif %}" style="--align: {{ section.settings.vertical_alignment }};">
-    <div class="split__media media media--{{ section.settings.image_ratio }}">
+    <div class="split__media media media--{{ section.settings.image_ratio }}{% if section.settings.parallax and section.settings.image_ratio != 'adapt' %} parallax{% endif %}">
       {%- if section.settings.image != blank -%}
         {{
           section.settings.image
@@ -75,6 +75,13 @@
         }
       ],
       "default": "landscape"
+    },
+    {
+      "type": "checkbox",
+      "id": "parallax",
+      "label": "t:sections.image-with-text.settings.parallax.label",
+      "info": "t:sections.image-with-text.settings.parallax.info",
+      "default": false
     },
     {
       "type": "select",

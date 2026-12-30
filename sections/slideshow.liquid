@@ -7,7 +7,7 @@
 -%}
 
 <slide-show
-  class="slides slides--{{ section.settings.height }} color-{{ section.settings.color_scheme }}"
+  class="slides slides--{{ section.settings.height }} color-{{ section.settings.color_scheme }}{% if section.settings.parallax %} parallax{% endif %}"
   data-autoplay="{{ autoplay }}"
   data-interval="{{ section.settings.interval }}"
   role="region"
@@ -129,6 +129,13 @@
           "label": "t:sections.slideshow.settings.height.options__3.label"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "parallax",
+      "label": "t:sections.slideshow.settings.parallax.label",
+      "info": "t:sections.slideshow.settings.parallax.info",
+      "default": false
     },
     {
       "type": "checkbox",
