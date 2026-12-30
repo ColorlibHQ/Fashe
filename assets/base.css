@@ -1322,6 +1322,7 @@ product-info > :has(> .accordion):has(+ :has(> .accordion)) > .accordion { borde
 .cart-note { padding-top: 0.5rem; }
 .cart-note summary { text-decoration: underline; text-underline-offset: 0.3em; }
 .cart-note textarea { min-height: 6rem; margin-top: 0.75rem; }
+.cart__layout { display: grid; gap: var(--space-md); }
 .cart__summary { display: grid; gap: var(--space-sm); justify-items: start; }
 .cart__summary .cart-summary { width: 100%; }
 [aria-busy='true']:is(cart-drawer, cart-page) .cart-items { opacity: 0.45; }
@@ -1331,7 +1332,7 @@ product-info > :has(> .accordion):has(+ :has(> .accordion)) > .accordion { borde
 .shipping-bar__fill { height: 100%; background-color: rgb(var(--color-text)); transition: width 0.4s; }
 
 @media screen and (min-width: 990px) {
-  .cart__layout { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--space-2xl); align-items: start; }
+  .cart__layout { grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--space-2xl); align-items: start; }
   .cart__summary { position: sticky; top: calc(var(--header-height, 0px) + 2rem); }
   .cart-page .cart-item { grid-template-columns: 8rem 1fr; }
 }
