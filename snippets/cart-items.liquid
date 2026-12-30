@@ -2,6 +2,7 @@
   Usage: {% render 'cart-items', context: 'drawer' %}
 {%- endcomment -%}
 <div class="cart-items" data-context="{{ context }}">
+  <p class="form__message form__message--error" data-cart-error role="alert" hidden></p>
   {%- for item in cart.items -%}
     {%- liquid
       assign qty_id = 'Quantity-' | append: context | append: '-' | append: forloop.index

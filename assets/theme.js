@@ -109,7 +109,15 @@ async function changeCartLine({ line, quantity }, contextEl) {
   try {
     const response = await fetch(routes.cartChange, fetchConfig({ line, quantity, sections: CART_SECTIONS.join(',') }));
     const data = await response.json();
-    await updateCartSections(data.sections);
+
+    // Shopify answers 422, or 200 with `errors`, when a quantity cannot be met.
+    const problem = data.errors || (!response.ok && (data.description || data.message || strings.error));
+    if (response.ok) {
+      await updateCartSections(data.sections);
+    } else {
+      const fresh = await fetch(`${routes.root}?sections=${CART_SECTIONS.join(',')}`);
+      await updateCartSections(await fresh.json());
+    }
 
     // The cart page is rendered by Liquid, so reload its markup from the cart URL.
     const cartPage = document.querySelector('cart-page');
@@ -121,6 +129,15 @@ async function changeCartLine({ line, quantity }, contextEl) {
       } else {
         window.location.reload();
       }
+    }
+
+    if (problem) {
+      const target = contextEl?.querySelector('[data-cart-error]');
+      if (target) {
+        target.textContent = problem;
+        target.hidden = false;
+      }
+      return;
     }
 
     publish('cart:updated', data);

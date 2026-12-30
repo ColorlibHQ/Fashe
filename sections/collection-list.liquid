@@ -8,15 +8,7 @@
       </div>
     {%- endif -%}
 
-    <div class="grid" style="grid-template-columns: repeat({{ section.settings.columns_mobile }}, minmax(0, 1fr));">
-      <style>
-        @media screen and (min-width: 750px) {
-          #shopify-section-{{ section.id }} .grid {
-            grid-template-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr));
-          }
-        }
-      </style>
-
+    <div class="grid grid--products" style="--columns: {{ section.settings.columns }}; --columns-mobile: {{ section.settings.columns_mobile }};">
       {%- for block in section.blocks -%}
         {%- assign collection = block.settings.collection -%}
         <a

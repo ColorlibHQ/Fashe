@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.3 — 2026-12-30
+
+### Fixed
+- The header was squashed to the left of the page with a blank band under it. Its section
+  class had the same name as a layout class.
+- The sticky header did not stay on screen while scrolling.
+- Mega menus opened partly off the left edge of the screen.
+- The category grid used its phone column count on desktop.
+- Product page controls had no space between them.
+- Product pages said "Taxes included" in every store. The note now follows the store's tax
+  settings.
+- Asking for more than is in stock failed silently in the cart. It now shows Shopify's
+  message and restores the real quantity.
+- The search button sat outside its field on the search page.
+- The password page showed the full store header, menu and cart.
+
 ## 2.0.1 — 2026-09-09
 
 ### Fixed

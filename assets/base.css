@@ -685,9 +685,12 @@ select {
   z-index: 30;
 }
 
-.header-wrapper--sticky {
+/* The section wrapper is exactly as tall as the header, so the header itself has
+   no room to stick inside it. The wrapper has to be the sticky element. */
+.shopify-section:has(> .header-wrapper--sticky) {
   position: sticky;
   top: 0;
+  z-index: 30;
 }
 
 .header {
@@ -777,6 +780,9 @@ select {
 
 .nav__item { position: relative; }
 
+/* A mega menu spans the page, so it is placed against the header, not its link. */
+.nav__item:has(> .mega-menu) { position: static; }
+
 .nav__dropdown {
   position: absolute;
   top: 100%;
@@ -816,6 +822,13 @@ select {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+}
+
+/* Bridges the header padding so the menu stays open on the way down to it. */
+.mega-menu::before {
+  content: '';
+  position: absolute;
+  inset: -1rem 0 100%;
 }
 
 .nav__item:hover > .mega-menu,
@@ -1081,9 +1094,15 @@ body:has(dialog.modal[open]) { overflow: hidden; }
   .product__media .slideshow__dots { display: none; }
 }
 
+product-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
 .product__title { margin-bottom: 0.35rem; }
 
-.product__price { margin-bottom: var(--space-md); }
+.product__price { margin-bottom: 0.5rem; }
 
 .product__form { display: grid; gap: var(--space-md); margin-block: var(--space-md); }
 
@@ -1497,7 +1516,8 @@ body:has(dialog.modal[open]) { overflow: hidden; }
 
 /* Search ----------------------------------------------------------------- */
 
-.search-form { position: relative; }
+.search-form { position: relative; display: block; }
+.search-form form { position: relative; }
 
 .search-form input[type='search'] {
   padding-inline-end: 3rem;
