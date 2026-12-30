@@ -28,12 +28,8 @@
 
   {%- if target.unit_price_measurement -%}
     <span class="price__unit">
-      {{ target.unit_price | money }}
-      {{ 'general.accessibility.unit_price_separator' | t }}
-      {%- if target.unit_price_measurement.reference_value != 1 %}
-        {{- target.unit_price_measurement.reference_value }}
-      {%- endif -%}
-      {{ target.unit_price_measurement.reference_unit }}
+      {{ target.unit_price | money }} {{ 'general.accessibility.unit_price_separator' | t }}
+      {% if target.unit_price_measurement.reference_value != 1 %}{{ target.unit_price_measurement.reference_value }} {% endif %}{{ target.unit_price_measurement.reference_unit }}
     </span>
   {%- endif -%}
 </div>

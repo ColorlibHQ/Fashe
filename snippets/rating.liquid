@@ -2,7 +2,7 @@
   {%- liquid
     assign rating = product.metafields.reviews.rating.value
     assign rating_count = product.metafields.reviews.rating_count.value
-    assign percent = rating.rating | divided_by: rating.scale_max | times: 100
+    assign percent = rating.rating | times: 100.0 | divided_by: rating.scale_max
   -%}
   <div class="rating">
     <span
